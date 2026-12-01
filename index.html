@@ -29,8 +29,8 @@ body{margin:0}
 .eyebrow{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .title{margin:0;font-family:var(--font-h);font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
 .search{position:relative;flex:1 1 300px;min-width:0}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.search input{width:100%;height:44px;padding:0 14px 0 40px;font:inherit;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px)}
+.search > svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;height:44px;padding:0 52px 0 40px;font:inherit;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px)}
 .search input::placeholder{color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);background:var(--input)}
@@ -44,20 +44,25 @@ body{margin:0}
 .btn.danger{background:#B42318;color:#FFFFFF}
 .link-btn{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--accent-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .banner{margin:16px 0 0;padding:12px 16px;border-radius:var(--radius);background:#FEF3F2;color:#7A271A;border:1px solid #FECDCA;font-size:14px}
-.body{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;align-items:flex-start}
-.side{flex:1 1 220px;display:flex;flex-direction:column;gap:24px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .side-h{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.cats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.cat{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;border-radius:calc(var(--radius) - 4px);cursor:pointer;text-align:left}
-.cat:hover{background:var(--hover)}
-.cat.on{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
 .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:44px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .chip:hover{background:var(--hover)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .chip.on .count{color:inherit}
-.main{flex:999 1 560px;min-width:0}
+.main{margin-top:24px;min-width:0}
+.filter-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:calc(var(--radius) - 4px);cursor:pointer}
+.filter-btn:hover{background:var(--hover);color:var(--fg)}
+.filter-btn.on{background:var(--accent-soft);color:var(--accent-text)}
+.filter-n{position:absolute;top:0;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.filters .side-h{margin:0 6px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.ed-pills{margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:0 10px;border:1px solid transparent;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.pill:hover{border-color:var(--accent)}
+.pill.on{background:var(--accent);color:var(--accent-fg)}
 .summary{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,box-shadow .2s}
@@ -67,7 +72,6 @@ body{margin:0}
 .item.open .chev{transform:rotate(180deg)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:0 20px 14px}
 .badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
-.mini-tag{font-size:13px;color:var(--muted)}
 .answer{margin:0 20px;padding:16px 0 4px;border-top:1px solid var(--line)}
 .md-p{margin:0 0 12px}
 .md-h{margin:18px 0 8px;font-family:var(--font-h);font-size:16px;font-weight:700}
@@ -100,8 +104,6 @@ body{margin:0}
 .hint{font-weight:400;color:var(--muted)}
 .inp{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:15px;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 4px)}
 textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55}
-.row2{display:flex;flex-wrap:wrap;gap:0 16px}
-.row2 > div{flex:1 1 200px;min-width:0}
 .err{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#FEF3F2;color:#7A271A;font-size:14px}
 .ok{margin:12px 0 0;font-size:14px;color:var(--accent-text);font-weight:600}
 .dlg-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
@@ -110,15 +112,14 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 .auto{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .faq :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.t-classic .top,.t-classic .side,.t-classic .item{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.t-classic .top,.t-classic .filters,.t-classic .item{box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .t-classic .item:hover{border-color:#C2C7D2}
 .t-lean .shell{max-width:1040px;padding-top:48px}
 .t-lean .top{background:none;border:0;border-bottom:2px solid var(--fg);border-radius:0;padding:0 0 24px}
 .t-lean .logo{display:none}
 .t-lean .title{font-size:44px;font-weight:600;letter-spacing:-.03em}
-.t-lean .eyebrow,.t-lean .count,.t-lean .side-h,.t-lean .summary,.t-lean .badge{font-family:'JetBrains Mono',monospace;letter-spacing:0}
+.t-lean .eyebrow,.t-lean .count,.t-lean .side-h,.t-lean .summary,.t-lean .pill{font-family:'JetBrains Mono',monospace;letter-spacing:0}
 .t-lean .search input{border:0;border-bottom:1px solid var(--fg);border-radius:0;background:none}
-.t-lean .side{background:none;border:0;padding:0}
 .t-lean .seg{border:0;background:none;padding:0}
 .t-lean .seg-btn{border-radius:0;padding:0 8px}
 .t-lean .seg-btn.on{background:none;color:var(--fg);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -129,12 +130,11 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 .t-lean .meta{padding:0 0 18px}
 .t-lean .answer{margin:0;border-top:0;padding-top:0}
 .t-lean .entry-actions{padding:0 0 12px}
-.t-lean .badge{background:none;padding:0;color:var(--muted);font-weight:500}
-.t-lean .cat{padding:0}
-.t-lean .cat.on{background:none;text-decoration:underline;text-underline-offset:4px}
+.t-lean .pill{border-radius:0}
+.t-lean .filters{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
 .t-lean .md-quote{background:none;padding:0;font-style:italic;color:var(--muted)}
 .t-lean .dialog{border:1px solid var(--fg)}
-.t-aurora .top,.t-aurora .side,.t-aurora .item,.t-aurora .empty{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.t-aurora .top,.t-aurora .filters,.t-aurora .item,.t-aurora .empty{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
 .t-aurora .item:hover{border-color:rgba(141,238,228,.35)}
 .t-aurora .item.open{border-color:rgba(141,238,228,.42);box-shadow:0 24px 60px -24px rgba(124,231,220,.38)}
 .t-aurora .logo{box-shadow:0 0 28px rgba(124,231,220,.55)}
@@ -158,6 +158,7 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <label for="faq-q" class="sr">Search the FAQ</label>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
 <input id="faq-q" type="search" placeholder="Search questions, answers and tags" autocomplete="off" value="{{ query }}" onChange="{{ onQuery }}">
+<button type="button" class="filter-btn {{ filterCls }}" aria-expanded="{{ filtersOpen }}" aria-controls="faq-filters" title="Filter by tag" aria-label="{{ filterLabel }}" onClick="{{ toggleFilters }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"></path></svg><sc-if value="{{ hasTagFilter }}" hint-placeholder-val="{{ false }}"><span class="filter-n" aria-hidden="true">{{ tagFilterCount }}</span></sc-if></button>
 </div>
 <div class="actions">
 <div class="seg" role="group" aria-label="View style">
@@ -166,6 +167,13 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <button type="button" class="btn primary" onClick="{{ openNew }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New entry</button>
 </div>
 </header>
+<sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}">
+<div class="filters" id="faq-filters" role="group" aria-label="Filter by tag">
+<span class="side-h">Tags</span>
+<sc-for list="{{ tagChips }}" as="tg" hint-placeholder-count="8"><button type="button" class="chip {{ tg.cls }}" aria-pressed="{{ tg.pressed }}" onClick="{{ tg.toggle }}">#{{ tg.label }}<span class="count">{{ tg.count }}</span></button></sc-for>
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="link-btn" onClick="{{ clearFilters }}">Clear filters</button></sc-if>
+</div>
+</sc-if>
 <div class="filebar">
 <span class="file-status" role="status" title="{{ srcTitle }}">{{ fileStatus }}</span>
 <button type="button" class="btn ghost" onClick="{{ openFile }}">Open…</button>
@@ -176,22 +184,6 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <label class="auto" title="Write every change to the file Save uses: the dev server's file, or one you opened or saved in Chrome/Edge"><input type="checkbox" checked="{{ autosave }}" onChange="{{ toggleAutosave }}"> Auto-save</label>
 </div>
 <sc-if value="{{ hasGlError }}" hint-placeholder-val="{{ false }}"><p class="banner" role="alert">{{ glError }}</p></sc-if>
-<div class="body">
-<aside class="side">
-<nav aria-label="Categories">
-<h2 class="side-h">Categories</h2>
-<ul class="cats">
-<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><li><button type="button" class="cat {{ c.cls }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}"><span>{{ c.label }}</span><span class="count">{{ c.count }}</span></button></li></sc-for>
-</ul>
-</nav>
-<div>
-<h2 class="side-h">Tags</h2>
-<div class="tags">
-<sc-for list="{{ tagChips }}" as="tg" hint-placeholder-count="8"><button type="button" class="chip {{ tg.cls }}" aria-pressed="{{ tg.pressed }}" onClick="{{ tg.toggle }}">#{{ tg.label }}<span class="count">{{ tg.count }}</span></button></sc-for>
-</div>
-<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="link-btn" onClick="{{ clearFilters }}">Clear filters</button></sc-if>
-</div>
-</aside>
 <main class="main">
 <p class="summary" aria-live="polite">{{ summary }}</p>
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -205,7 +197,7 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <sc-for list="{{ entries }}" as="e" hint-placeholder-count="6">
 <li class="item {{ e.cls }}">
 <h3 class="q-wrap"><button type="button" class="q" aria-expanded="{{ e.isOpen }}" aria-controls="{{ e.panelId }}" onClick="{{ e.toggle }}"><span><sc-for list="{{ e.qSegs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if></sc-for></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
-<div class="meta"><span class="badge">{{ e.category }}</span><sc-for list="{{ e.tags }}" as="tg" hint-placeholder-count="2"><span class="mini-tag">#{{ tg.label }}</span></sc-for></div>
+<sc-if value="{{ e.hasTags }}" hint-placeholder-val="{{ true }}"><div class="meta pills"><sc-for list="{{ e.tags }}" as="tg" hint-placeholder-count="2"><button type="button" class="pill {{ tg.cls }}" aria-pressed="{{ tg.pressed }}" title="Filter by this tag" onClick="{{ tg.toggle }}">#{{ tg.label }}</button></sc-for></div></sc-if>
 <sc-if value="{{ e.isOpen }}" hint-placeholder-val="{{ false }}">
 <div class="answer" id="{{ e.panelId }}">
 <sc-for list="{{ e.blocks }}" as="b" hint-placeholder-count="2">
@@ -228,7 +220,6 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 </ol>
 </main>
 </div>
-</div>
 <sc-if value="{{ hasEditor }}" hint-placeholder-val="{{ false }}">
 <div class="overlay" onKeyDown="{{ onEditorKey }}">
 <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="ed-h">
@@ -237,10 +228,8 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <div class="ed-form">
 <label class="fld" for="ed-q">Question</label>
 <input id="ed-q" class="inp" type="text" value="{{ editor.question }}" onChange="{{ onEdQuestion }}" placeholder="How do I…?">
-<div class="row2">
-<div><label class="fld" for="ed-c">Category</label><input id="ed-c" class="inp" type="text" list="ed-cats" value="{{ editor.category }}" onChange="{{ onEdCategory }}" placeholder="e.g. Basics"><datalist id="ed-cats"><sc-for list="{{ catNames }}" as="cn" hint-placeholder-count="3"><option value="{{ cn.label }}"></option></sc-for></datalist></div>
-<div><label class="fld" for="ed-t">Tags <span class="hint">comma-separated</span></label><input id="ed-t" class="inp" type="text" value="{{ editor.tags }}" onChange="{{ onEdTags }}" placeholder="search, export"></div>
-</div>
+<label class="fld" for="ed-t">Tags <span class="hint">comma-separated</span></label><input id="ed-t" class="inp" type="text" value="{{ editor.tags }}" onChange="{{ onEdTags }}" placeholder="search, export">
+<sc-if value="{{ editor.hasTags }}" hint-placeholder-val="{{ false }}"><div class="pills ed-pills"><sc-for list="{{ editor.tagPills }}" as="tp" hint-placeholder-count="2"><button type="button" class="pill" aria-label="{{ tp.removeLabel }}" onClick="{{ tp.remove }}">#{{ tp.label }} <span aria-hidden="true">×</span></button></sc-for></div></sc-if>
 <label class="fld" for="ed-a">Answer <span class="hint">markdown</span></label>
 <textarea id="ed-a" class="inp" rows="14" value="{{ editor.answer }}" onChange="{{ onEdAnswer }}"></textarea>
 </div>
@@ -306,6 +295,8 @@ class Component extends DCLogic {
       ...Component.initialState(),
       theme: p.theme ?? (Component.THEMES().some((t) => t.id === savedTheme) ? savedTheme : null),
       query: p.query,
+      tags: p.tags,
+      filtersOpen: p.tags.length > 0,
       autosave: Component.load(K.autosave) === '1',
       note: null, // the last file action's result; otherwise the status line describes where the FAQ lives
     };
@@ -379,20 +370,20 @@ class Component extends DCLogic {
     ];
   }
 
-  static entry(id, question, category, tags, answerLines) {
-    return { id, question, category, tags, answer: answerLines.join('\n') };
+  static entry(id, question, tags, answerLines) {
+    return { id, question, tags, answer: answerLines.join('\n') };
   }
 
   static starterEntries() {
     const E = Component.entry;
     return [
-      E('e1', 'What is this FAQ?', 'Basics', ['overview'], [
-        'A small, wiki-style knowledge base. Every entry is a question with a **markdown** answer, one *category* and any number of tags.',
+      E('e1', 'What is this FAQ?', ['overview'], [
+        'A small, wiki-style knowledge base. Every entry is a question with a **markdown** answer, and any number of tags.',
         '',
         'Anyone viewing it can search, filter, add and edit entries, then export the whole thing as a single `.md` file.',
       ]),
-      E('e2', 'How do I find an answer quickly?', 'Basics', ['search'], [
-        'Type in the search box. Every word you type must appear somewhere in the entry: its question, answer, category or tags.',
+      E('e2', 'How do I find an answer quickly?', ['search'], [
+        'Type in the search box. Every word you type must appear somewhere in the entry: its question, answer or tags.',
         '',
         '- Question matches rank highest, then tags, then answer text',
         '- Matching words are highlighted',
@@ -400,17 +391,17 @@ class Component extends DCLogic {
         '',
         'Clear the box to return to the normal order.',
       ]),
-      E('e3', 'What is the difference between categories and tags?', 'Organising', ['categories', 'tags'], [
-        'A **category** is the one shelf an entry lives on. Pick it in the left column to browse a section.',
+      E('e3', 'How do tags work?', ['tags'], [
+        'Tags group entries by topic. An entry can carry several, shown as pills under its question: click one to filter by it.',
         '',
-        '**Tags** cut across categories. An entry can carry several, so use them for topics that turn up in many places, like `export` or `troubleshooting`.',
+        'Use them for topics that turn up in many places, like `export` or `troubleshooting`.',
       ]),
-      E('e4', 'Can I filter by more than one tag?', 'Organising', ['tags', 'search'], [
-        'Yes. Selecting several tags narrows the list to entries that carry **all** of them. Combine that with a category and a search for very precise results.',
+      E('e4', 'Can I filter by more than one tag?', ['tags', 'search'], [
+        'Yes. Selecting several tags narrows the list to entries that carry **all** of them. Combine that with a search for very precise results.',
         '',
-        'Use *Clear filters* under the tag list to start again.',
+        'The filter button in the search box shows every tag to pick from; *Clear filters* starts again.',
       ]),
-      E('e5', 'Which markdown can I use in answers?', 'Writing', ['markdown', 'editing'], [
+      E('e5', 'Which markdown can I use in answers?', ['markdown', 'editing'], [
         'Answers support the everyday subset:',
         '',
         '- **Bold**, *italic* and `inline code`',
@@ -426,43 +417,42 @@ class Component extends DCLogic {
         '',
         'Links must start with `https://` or `http://`. Anything else is rejected when you save.',
       ]),
-      E('e6', 'How do I add or edit an entry?', 'Writing', ['editing', 'wiki'], [
+      E('e6', 'How do I add or edit an entry?', ['editing', 'wiki'], [
         '1. Press **New entry** in the header, or **Edit** under any open answer',
-        '2. Write the question, choose a category and add comma-separated tags',
+        '2. Write the question, add comma-separated tags',
         '3. Write the answer in markdown; the preview updates as you type',
         '4. Press **Save entry**',
         '',
         'If a search finds nothing, you can turn the search text straight into a new question.',
       ]),
-      E('e7', 'What do Classic, Lean and Aurora change?', 'Views', ['views', 'webgl'], [
+      E('e7', 'What do Classic, Lean and Aurora change?', ['views', 'webgl'], [
         'Only the presentation. The entries stay the same.',
         '',
         '- **Classic**: a familiar help-centre layout with cards',
         '- **Lean**: type and hairlines, nothing else',
         '- **Aurora**: a live WebGL background that drifts and follows your pointer, under frosted panels',
       ]),
-      E('e8', 'Why is the Aurora background missing?', 'Views', ['webgl', 'troubleshooting'], [
+      E('e8', 'Why is the Aurora background missing?', ['webgl', 'troubleshooting'], [
         'Aurora draws with WebGL. If the browser cannot provide it, a message appears at the top saying why. Nothing is hidden or swapped out quietly.',
         '',
         'If your system is set to reduce motion, the background is drawn once and stays still.',
       ]),
-      E('e9', 'How do I keep my changes?', 'Saving', ['export', 'wiki'], [
-        'Edits live in this page until it reloads. To keep them:',
+      E('e9', 'How do I keep my changes?', ['export', 'wiki'], [
+        'Edits are kept in this browser. To keep them as a file:',
         '',
-        '1. Press **Export .md** and copy the markdown',
-        '2. Save it wherever you keep docs, or commit it to a repo',
-        '3. Later, press **Import** and paste it back to restore the FAQ',
+        '1. Press **Save** or **Download** for the `.md`',
+        '2. Keep it with your docs, or commit it to a repo',
+        '3. Later, **Open** it again, or link to it with `?src=`',
         '',
-        '> Import replaces every entry, so export first if you want a backup.',
+        '> Open and Import replace every entry, so save first if you want a backup.',
       ]),
-      E('e10', 'What does the exported file look like?', 'Saving', ['export', 'markdown'], [
-        'One plain markdown file. Each entry starts with a `##` question, then its category and tags, a blank line, and the answer:',
+      E('e10', 'What does the exported file look like?', ['export', 'markdown'], [
+        'One plain markdown file. Each entry starts with a `##` question, then its tags, a blank line, and the answer:',
         '',
         '```',
         '# Help & FAQ',
         '',
         '## How do I find an answer quickly?',
-        'category: Basics',
         'tags: search',
         '',
         'Type in the search box…',
@@ -480,8 +470,8 @@ class Component extends DCLogic {
       entries,
       nextId: entries.length + 1,
       query: '',
-      category: null,
       tags: [],
+      filtersOpen: false,
       theme: null,        // null = use the defaultTheme prop
       open: {},           // id -> explicit open/closed choice
       editor: null,
@@ -509,15 +499,13 @@ class Component extends DCLogic {
     if (tokens.length === 0) return 0;
     const q = e.question.toLowerCase();
     const a = e.answer.toLowerCase();
-    const c = e.category.toLowerCase();
     let score = 0;
     for (const tok of tokens) {
       const inQ = q.includes(tok);
       const inT = e.tags.some((t) => t.includes(tok));
-      const inC = c.includes(tok);
       const inA = a.includes(tok);
-      if (!inQ && !inT && !inC && !inA) return null;
-      score += (inQ ? 3 : 0) + (inT ? 2 : 0) + (inC ? 1 : 0) + (inA ? 1 : 0);
+      if (!inQ && !inT && !inA) return null;
+      score += (inQ ? 3 : 0) + (inT ? 2 : 0) + (inA ? 1 : 0);
     }
     return score;
   }
@@ -526,20 +514,9 @@ class Component extends DCLogic {
     return entries
       .map((e, i) => ({ e, i, score: Component.matchScore(e, f.tokens) }))
       .filter((x) => x.score !== null)
-      .filter((x) => f.category === null || x.e.category === f.category)
       .filter((x) => f.tags.every((t) => x.e.tags.includes(t)))
       .sort((x, y) => (y.score - x.score) || (x.i - y.i))
       .map((x) => x.e);
-  }
-
-  static categoriesOf(entries) {
-    const order = [];
-    const counts = {};
-    entries.forEach((e) => {
-      if (!(e.category in counts)) { order.push(e.category); counts[e.category] = 0; }
-      counts[e.category] += 1;
-    });
-    return order.map((name) => ({ name, count: counts[name] }));
   }
 
   static tagsOf(entries) {
@@ -549,13 +526,9 @@ class Component extends DCLogic {
   }
 
   // Drop filters that no longer point at anything after entries change.
-  static normalizeFilters(entries, category, tags) {
-    const cats = new Set(entries.map((e) => e.category));
+  static normalizeFilters(entries, tags) {
     const all = new Set(entries.flatMap((e) => e.tags));
-    return {
-      category: category !== null && cats.has(category) ? category : null,
-      tags: tags.filter((t) => all.has(t)),
-    };
+    return tags.filter((t) => all.has(t));
   }
 
   // ───────────────────────── markdown ─────────────────────────
@@ -675,7 +648,6 @@ class Component extends DCLogic {
   static validateEntry(e, where) {
     if (e.question === '') throw new Error(where + ' needs a question.');
     if (/\n/.test(e.question)) throw new Error(where + ': the question must be a single line.');
-    if (e.category === '') throw new Error(where + ' needs a category.');
     if (e.answer === '') throw new Error(where + ' needs an answer.');
     let inFence = false;
     e.answer.split('\n').forEach((line, n) => {
@@ -690,7 +662,6 @@ class Component extends DCLogic {
   static serializeFaq(title, entries) {
     const body = entries.map((e) => [
       '## ' + e.question,
-      'category: ' + e.category,
       'tags: ' + e.tags.join(', '),
       '',
       e.answer.trim(),
@@ -708,7 +679,7 @@ class Component extends DCLogic {
     lines.forEach((line, n) => {
       const ln = n + 1;
       if (!inFence && /^##(?!#)\s+/.test(line)) {
-        cur = { question: line.replace(/^##\s+/, '').trim(), line: ln, meta: true, category: null, tags: [], body: [] };
+        cur = { question: line.replace(/^##\s+/, '').trim(), line: ln, meta: true, tags: [], body: [] };
         raw.push(cur);
         return;
       }
@@ -721,8 +692,8 @@ class Component extends DCLogic {
       if (cur.meta) {
         const m = line.match(/^(category|tags)\s*:\s*(.*)$/i);
         if (m) {
-          if (m[1].toLowerCase() === 'category') cur.category = m[2].trim();
-          else cur.tags = Component.splitTags(m[2]);
+          // "category:" is from the earlier format: read and dropped, so older files still open.
+          if (m[1].toLowerCase() === 'tags') cur.tags = Component.splitTags(m[2]);
           return;
         }
         cur.meta = false;
@@ -734,8 +705,7 @@ class Component extends DCLogic {
     if (inFence) throw new Error('An answer has a ``` code block that is never closed.');
     if (raw.length === 0) throw new Error('No entries found. Each entry starts with a "## Question" line.');
     const entries = raw.map((r, i) => {
-      if (r.category === null) throw new Error('Entry "' + r.question + '" (line ' + r.line + ') has no "category:" line.');
-      const e = { id: 'e' + (i + 1), question: r.question, category: r.category, tags: r.tags, answer: r.body.join('\n').trim() };
+      const e = { id: 'e' + (i + 1), question: r.question, tags: r.tags, answer: r.body.join('\n').trim() };
       Component.validateEntry(e, 'Entry "' + r.question + '" (line ' + r.line + ')');
       return e;
     });
@@ -867,18 +837,18 @@ class Component extends DCLogic {
   // ───────────────────────── state transitions ─────────────────────────
 
   editorFor(mode, src) {
-    return { mode, id: src.id, question: src.question, category: src.category, tags: src.tags, answer: src.answer, error: null };
+    return { mode, id: src.id, question: src.question, tags: src.tags, answer: src.answer, error: null };
   }
 
   openEditorNew(question) {
     this.setState((st) => ({
-      editor: this.editorFor('new', { id: null, question, category: st.category === null ? '' : st.category, tags: st.tags.join(', '), answer: '' }),
+      editor: this.editorFor('new', { id: null, question, tags: st.tags.join(', '), answer: '' }),
       md: null,
     }));
   }
 
   openEditorEdit(e) {
-    this.setState({ editor: this.editorFor('edit', { id: e.id, question: e.question, category: e.category, tags: e.tags.join(', '), answer: e.answer }), md: null, pendingDelete: null });
+    this.setState({ editor: this.editorFor('edit', { id: e.id, question: e.question, tags: e.tags.join(', '), answer: e.answer }), md: null, pendingDelete: null });
   }
 
   patchEditor(patch) {
@@ -891,7 +861,7 @@ class Component extends DCLogic {
   saveEditor() {
     const ed = this.state.editor;
     if (ed === null) throw new Error('bug: save with no editor open');
-    const draft = { question: ed.question.trim(), category: ed.category.trim(), tags: Component.splitTags(ed.tags), answer: ed.answer.trim() };
+    const draft = { question: ed.question.trim(), tags: Component.splitTags(ed.tags), answer: ed.answer.trim() };
     try { Component.validateEntry(draft, 'This entry'); }
     catch (err) { this.setState({ editor: { ...ed, error: err.message } }); return; }
     this.setState((st) => {
@@ -905,9 +875,8 @@ class Component extends DCLogic {
         id = ed.id;
         entries = st.entries.map((x) => (x.id === id ? { id, ...draft } : x));
       } else throw new Error('bug: unknown editor mode "' + ed.mode + '"');
-      const f = Component.normalizeFilters(entries, st.category, st.tags);
       return {
-        entries, editor: null, category: f.category, tags: f.tags,
+        entries, editor: null, tags: Component.normalizeFilters(entries, st.tags),
         nextId: ed.mode === 'new' ? st.nextId + 1 : st.nextId,
         open: { ...st.open, [id]: true },
       };
@@ -918,13 +887,13 @@ class Component extends DCLogic {
     this.setState((st) => {
       const entries = st.entries.filter((x) => x.id !== id);
       if (entries.length === st.entries.length) throw new Error('bug: deleting an entry that does not exist (' + id + ')');
-      const f = Component.normalizeFilters(entries, st.category, st.tags);
-      return { entries, pendingDelete: null, category: f.category, tags: f.tags };
+      return { entries, pendingDelete: null, tags: Component.normalizeFilters(entries, st.tags) };
     });
   }
 
-  toggleTag(t) {
-    this.setState((st) => ({ tags: st.tags.includes(t) ? st.tags.filter((x) => x !== t) : [...st.tags, t] }));
+  /** reveal: also open the filter panel, so a tag picked from an entry can be seen and cleared there. */
+  toggleTag(t, reveal) {
+    this.setState((st) => ({ tags: st.tags.includes(t) ? st.tags.filter((x) => x !== t) : [...st.tags, t], filtersOpen: reveal ? true : st.filtersOpen }));
   }
 
   copyMarkdown() {
@@ -946,7 +915,7 @@ class Component extends DCLogic {
     catch (err) { this.setState({ md: { ...md, status: null, error: err.message } }); return; }
     this.setState({
       title: parsed.title, entries: parsed.entries, nextId: parsed.entries.length + 1,
-      query: '', category: null, tags: [], open: {}, md: null, pendingDelete: null,
+      query: '', tags: [], open: {}, md: null, pendingDelete: null,
     });
   }
 
@@ -960,21 +929,24 @@ class Component extends DCLogic {
    * ?src=<url>   the markdown to show (absolute, or relative to the page; GitHub file links work). Not kept in this browser.
    * ?theme=<id>  classic | lean | aurora. Unknown values are ignored.
    * ?q=<search>  the search box.
+   * ?tags=a,b    only entries with all these tags (opens the tag filter).
    */
   static fromQuery(search) {
     const q = new URLSearchParams(search);
     const theme = q.get('theme');
-    return { src: q.get('src'), theme: Component.THEMES().some((t) => t.id === theme) ? theme : null, query: q.get('q') ?? '' };
+    const tags = Component.splitTags(q.get('tags') ?? '');
+    return { src: q.get('src'), theme: Component.THEMES().some((t) => t.id === theme) ? theme : null, query: q.get('q') ?? '', tags };
   }
 
   /** The query string for a state, keeping unrelated params. */
   static toQuery(src, s, search) {
     const q = new URLSearchParams(search);
-    for (const k of ['src', 'theme', 'q']) q.delete(k);
+    for (const k of ['src', 'theme', 'q', 'tags']) q.delete(k);
     if (src !== null) q.set('src', src);
     if (s.theme !== null) q.set('theme', s.theme);
     if (s.query !== '') q.set('q', s.query);
-    const out = q.toString().replace(/%2F/gi, '/').replace(/%3A/gi, ':');
+    if (s.tags.length > 0) q.set('tags', s.tags.join(','));
+    const out = q.toString().replace(/%2F/gi, '/').replace(/%3A/gi, ':').replace(/%2C/gi, ',');
     return out === '' ? '' : '?' + out;
   }
 
@@ -996,7 +968,8 @@ class Component extends DCLogic {
     this.src = src;
     this.writable = writable;
     this.fileHandle = null;
-    this.setState({ title: f.title, entries: f.entries, nextId: f.entries.length + 1, query: '', category: null, tags: [], open: {}, editor: null, md: null, pendingDelete: null });
+    // The search and tag filter carry over (so ?q= and ?tags= apply to a ?src file), minus tags it doesn't have.
+    this.setState((st) => ({ title: f.title, entries: f.entries, nextId: f.entries.length + 1, tags: Component.normalizeFilters(f.entries, st.tags), open: {}, editor: null, md: null, pendingDelete: null }));
   }
 
   /** Fetches and shows a FAQ. Other hosts must allow CORS (GitHub Pages and raw.githubusercontent.com do). */
@@ -1094,15 +1067,13 @@ class Component extends DCLogic {
     const theme = s.theme !== null ? s.theme : (this.props.defaultTheme ?? 'classic');
     if (!Component.THEMES().some((t) => t.id === theme)) throw new Error('bug: unknown theme "' + theme + '"');
     const tokens = Component.tokenize(s.query);
-    const visible = Component.filterEntries(s.entries, { tokens, category: s.category, tags: s.tags });
-    const cats = Component.categoriesOf(s.entries);
+    const visible = Component.filterEntries(s.entries, { tokens, tags: s.tags });
     const tagList = Component.tagsOf(s.entries);
-    if (s.category !== null && !cats.some((c) => c.name === s.category)) throw new Error('bug: active category "' + s.category + '" has no entries');
 
-    const filtering = tokens.length > 0 || s.category !== null || s.tags.length > 0;
+    const filtering = tokens.length > 0 || s.tags.length > 0;
     const summary = filtering
       ? 'Showing ' + visible.length + ' of ' + s.entries.length + (s.entries.length === 1 ? ' entry' : ' entries')
-      : s.entries.length + (s.entries.length === 1 ? ' entry' : ' entries') + ' · ' + cats.length + (cats.length === 1 ? ' category' : ' categories');
+      : s.entries.length + (s.entries.length === 1 ? ' entry' : ' entries') + ' · ' + tagList.length + (tagList.length === 1 ? ' tag' : ' tags');
 
     const entries = visible.map((e) => {
       const isOpen = e.id in s.open ? s.open[e.id] : tokens.length > 0;
@@ -1112,8 +1083,8 @@ class Component extends DCLogic {
         panelId: 'ans-' + e.id,
         qSegs: Component.highlight([Component.seg('text', e.question)], tokens),
         blocks: isOpen ? Component.blocksView(Component.parseBlocks(e.answer), tokens) : [],
-        category: e.category,
-        tags: e.tags.map((t) => ({ label: t })),
+        hasTags: e.tags.length > 0,
+        tags: e.tags.map((t) => ({ label: t, cls: s.tags.includes(t) ? 'on' : '', pressed: s.tags.includes(t), toggle: () => this.toggleTag(t, true) })),
         isOpen,
         cls: isOpen ? 'open' : '',
         toggle: () => this.setState((st) => ({ open: { ...st.open, [e.id]: !isOpen } })),
@@ -1127,7 +1098,7 @@ class Component extends DCLogic {
     });
 
     const ed = s.editor;
-    let editor = { heading: '', question: '', category: '', tags: '', answer: '', hasError: false, error: '', hasPreview: false, hasPreviewHint: false, hasPreviewError: false, previewError: '', blocks: [] };
+    let editor = { heading: '', question: '', tags: '', hasTags: false, tagPills: [], answer: '', hasError: false, error: '', hasPreview: false, hasPreviewHint: false, hasPreviewError: false, previewError: '', blocks: [] };
     if (ed !== null) {
       let blocks = [];
       let previewError = '';
@@ -1137,7 +1108,12 @@ class Component extends DCLogic {
       }
       editor = {
         heading: ed.mode === 'new' ? 'New entry' : 'Edit entry',
-        question: ed.question, category: ed.category, tags: ed.tags, answer: ed.answer,
+        question: ed.question, tags: ed.tags, answer: ed.answer,
+        hasTags: Component.splitTags(ed.tags).length > 0,
+        tagPills: Component.splitTags(ed.tags).map((t, i, all) => ({
+          label: t, removeLabel: 'Remove tag ' + t,
+          remove: () => this.patchEditor({ tags: all.filter((_, j) => j !== i).join(', ') }),
+        })),
         hasError: ed.error !== null, error: ed.error === null ? '' : ed.error,
         hasPreviewHint: ed.answer.trim() === '',
         hasPreviewError: previewError !== '', previewError,
@@ -1196,14 +1172,6 @@ class Component extends DCLogic {
       openImport: () => this.setState({ md: { mode: 'import', text: '', error: null, status: null }, editor: null }),
       openExport: () => this.setState((st) => ({ md: { mode: 'export', text: Component.serializeFaq(st.title, st.entries), error: null, status: null }, editor: null })),
       openNew: () => this.openEditorNew(''),
-      cats: [{ name: null, count: s.entries.length }].concat(cats).map((c) => ({
-        label: c.name === null ? 'All entries' : c.name,
-        count: c.count,
-        cls: s.category === c.name ? 'on' : '',
-        pressed: s.category === c.name,
-        pick: () => this.setState({ category: c.name }),
-      })),
-      catNames: cats.map((c) => ({ label: c.name })),
       tagChips: tagList.map((t) => ({
         label: t.name, count: t.count,
         cls: s.tags.includes(t.name) ? 'on' : '',
@@ -1211,7 +1179,13 @@ class Component extends DCLogic {
         toggle: () => this.toggleTag(t.name),
       })),
       hasFilters: filtering,
-      clearFilters: () => this.setState({ query: '', category: null, tags: [] }),
+      clearFilters: () => this.setState({ query: '', tags: [] }),
+      filtersOpen: s.filtersOpen,
+      toggleFilters: () => this.setState((st) => ({ filtersOpen: !st.filtersOpen })),
+      filterCls: s.filtersOpen || s.tags.length > 0 ? 'on' : '',
+      hasTagFilter: s.tags.length > 0,
+      tagFilterCount: s.tags.length,
+      filterLabel: 'Filter by tag' + (s.tags.length > 0 ? ' (' + s.tags.length + ' selected)' : ''),
       summary,
       isEmpty: visible.length === 0,
       addLabel: s.query.trim() === '' ? 'Write a new entry' : 'Add “' + s.query.trim() + '” as a question',
@@ -1220,7 +1194,6 @@ class Component extends DCLogic {
       hasEditor: ed !== null,
       editor,
       onEdQuestion: (ev) => this.patchEditor({ question: ev.target.value }),
-      onEdCategory: (ev) => this.patchEditor({ category: ev.target.value }),
       onEdTags: (ev) => this.patchEditor({ tags: ev.target.value }),
       onEdAnswer: (ev) => this.patchEditor({ answer: ev.target.value }),
       closeEditor: () => this.setState({ editor: null }),

@@ -19,13 +19,12 @@ page) with its runtime in `public/` (`support.js`, `vendor/react*.js`).
 # Help & FAQ
 
 ## How do I export?
-category: Basics
 tags: export, files
 
 Any **markdown** answer. Use `###` for headings inside an answer: `##` starts the next question.
 ```
 
-Every `## Question` needs a `category:` line; `tags:` is optional. A file that doesn't read is
+`tags:` is optional (an old `category:` line is read and dropped). A file that doesn't read is
 reported with its line number. See [`examples/acme-faq/faq.md`](examples/acme-faq/faq.md).
 
 ## Links
@@ -36,6 +35,7 @@ reported with its line number. See [`examples/acme-faq/faq.md`](examples/acme-fa
 | `?src=<url>` | That markdown file (absolute, or relative to the page; GitHub `blob` links work). Not kept in this browser, so it never overwrites your copy. Other hosts must allow CORS. |
 | `?theme=` | `classic` (default), `lean`, `aurora` |
 | `?q=` | The search box. |
+| `?tags=a,b` | Only entries with all these tags (opens the tag filter). |
 
 The address bar follows along, so it is always a shareable link.
 
