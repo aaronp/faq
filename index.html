@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown FAQ</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.faq *{box-sizing:border-box}
+.faq{font-family:var(--font);color:var(--fg);background:var(--bg);font-size:16px;line-height:1.5;position:relative;min-height:100vh;-webkit-font-smoothing:antialiased}
+.t-classic{--bg:#F3F4F7;--fg:#161A23;--muted:#555C6B;--line:#DADDE4;--panel:#FFFFFF;--input:#FFFFFF;--hover:#F1F3F7;--dialog:#FFFFFF;--accent:#2B57D0;--accent-fg:#FFFFFF;--accent-soft:#E8EEFC;--accent-text:#2149B8;--code:#EEF1F6;--mark:#FFE58A;--mark-fg:#161A23;--font:'Inter',system-ui,sans-serif;--font-h:'Inter',system-ui,sans-serif;--radius:12px}
+.t-lean{--bg:#FFFFFF;--fg:#111111;--muted:#595959;--line:#E3E3E3;--panel:transparent;--input:#FFFFFF;--hover:#F4F4F4;--dialog:#FFFFFF;--accent:#111111;--accent-fg:#FFFFFF;--accent-soft:#F1F1F1;--accent-text:#111111;--code:#F4F4F4;--mark:#FFE14D;--mark-fg:#111111;--font:'Inter Tight',system-ui,sans-serif;--font-h:'Inter Tight',system-ui,sans-serif;--radius:0px}
+.t-aurora{--bg:#07080F;--fg:#ECEEF8;--muted:#AAB0CA;--line:rgba(255,255,255,.13);--panel:rgba(12,14,28,.62);--input:rgba(255,255,255,.06);--hover:rgba(255,255,255,.07);--dialog:#0E1122;--accent:#7CE7DC;--accent-fg:#06121A;--accent-soft:rgba(124,231,220,.14);--accent-text:#8DEEE4;--code:rgba(255,255,255,.08);--mark:rgba(124,231,220,.30);--mark-fg:#FFFFFF;--font:'Inter',system-ui,sans-serif;--font-h:'Space Grotesk',system-ui,sans-serif;--radius:16px}
+.gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:32px 24px 72px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;flex:none;border-radius:calc(var(--radius) - 2px);display:grid;place-items:center;background:var(--accent);color:var(--accent-fg)}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.title{margin:0;font-family:var(--font-h);font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.search{position:relative;flex:1 1 300px;min-width:0}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;height:44px;padding:0 14px 0 40px;font:inherit;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px)}
+.search input::placeholder{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);background:var(--input)}
+.seg-btn{min-height:40px;padding:0 12px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;border-radius:calc(var(--radius) - 4px);cursor:pointer}
+.seg-btn:hover{color:var(--fg)}
+.seg-btn.on{background:var(--accent);color:var(--accent-fg)}
+.btn{min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;border-radius:calc(var(--radius) - 2px);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{background:var(--hover)}
+.btn.danger{background:#B42318;color:#FFFFFF}
+.link-btn{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--accent-text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.banner{margin:16px 0 0;padding:12px 16px;border-radius:var(--radius);background:#FEF3F2;color:#7A271A;border:1px solid #FECDCA;font-size:14px}
+.body{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px;align-items:flex-start}
+.side{flex:1 1 220px;display:flex;flex-direction:column;gap:24px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.side-h{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cat{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;border-radius:calc(var(--radius) - 4px);cursor:pointer;text-align:left}
+.cat:hover{background:var(--hover)}
+.cat.on{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{background:var(--hover)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip.on .count{color:inherit}
+.main{flex:999 1 560px;min-width:0}
+.summary{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,box-shadow .2s}
+.q-wrap{margin:0}
+.q{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px 8px;background:none;border:0;color:var(--fg);font-family:var(--font-h);font-size:18px;font-weight:600;line-height:1.35;text-align:left;cursor:pointer;min-height:44px}
+.chev{flex:none;margin-top:3px;color:var(--muted);transition:transform .2s}
+.item.open .chev{transform:rotate(180deg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:0 20px 14px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text)}
+.mini-tag{font-size:13px;color:var(--muted)}
+.answer{margin:0 20px;padding:16px 0 4px;border-top:1px solid var(--line)}
+.md-p{margin:0 0 12px}
+.md-h{margin:18px 0 8px;font-family:var(--font-h);font-size:16px;font-weight:700}
+.md-ul,.md-ol{margin:0 0 12px;padding-left:22px}
+.md-ul li,.md-ol li{margin:4px 0}
+.md-pre{margin:0 0 12px;padding:14px 16px;background:var(--code);border-radius:calc(var(--radius) - 4px);overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;white-space:pre}
+.md-code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:4px}
+.md-quote{margin:0 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:calc(var(--radius) - 4px)}
+.answer a,.ed-preview a{color:var(--accent-text)}
+.mk{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px}
+.entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:0 20px 6px}
+.confirm{font-size:14px}
+.empty{padding:40px 24px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-h{font-family:var(--font-h);font-size:20px;font-weight:700;margin:0 0 6px}
+.empty-p{margin:0 0 16px;color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,20,.55)}
+.dialog{width:100%;max-width:640px;max-height:calc(100vh - 48px);overflow:auto;background:var(--dialog);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.dialog.wide{max-width:1040px}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.dlg-title{margin:0;font-family:var(--font-h);font-size:22px}
+.icon-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
+.icon-btn:hover{background:var(--hover);color:var(--fg)}
+.dlg-note{margin:0 0 12px;color:var(--muted);font-size:14px}
+.ed-grid{display:flex;flex-wrap:wrap;gap:24px}
+.ed-form{flex:1 1 380px;min-width:0}
+.ed-preview{flex:1 1 320px;min-width:0;padding:16px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px)}
+.ed-preview .answer{margin:0;border-top:0;padding-top:0}
+.preview-empty{margin:0;color:var(--muted);font-size:14px}
+.fld{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
+.hint{font-weight:400;color:var(--muted)}
+.inp{width:100%;min-height:44px;padding:10px 12px;font:inherit;font-size:15px;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 4px)}
+textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.55}
+.row2{display:flex;flex-wrap:wrap;gap:0 16px}
+.row2 > div{flex:1 1 200px;min-width:0}
+.err{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#FEF3F2;color:#7A271A;font-size:14px}
+.ok{margin:12px 0 0;font-size:14px;color:var(--accent-text);font-weight:600}
+.dlg-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.file-status{flex:1 1 240px;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auto{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.t-classic .top,.t-classic .side,.t-classic .item{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.t-classic .item:hover{border-color:#C2C7D2}
+.t-lean .shell{max-width:1040px;padding-top:48px}
+.t-lean .top{background:none;border:0;border-bottom:2px solid var(--fg);border-radius:0;padding:0 0 24px}
+.t-lean .logo{display:none}
+.t-lean .title{font-size:44px;font-weight:600;letter-spacing:-.03em}
+.t-lean .eyebrow,.t-lean .count,.t-lean .side-h,.t-lean .summary,.t-lean .badge{font-family:'JetBrains Mono',monospace;letter-spacing:0}
+.t-lean .search input{border:0;border-bottom:1px solid var(--fg);border-radius:0;background:none}
+.t-lean .side{background:none;border:0;padding:0}
+.t-lean .seg{border:0;background:none;padding:0}
+.t-lean .seg-btn{border-radius:0;padding:0 8px}
+.t-lean .seg-btn.on{background:none;color:var(--fg);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.t-lean .btn,.t-lean .chip,.t-lean .empty,.t-lean .dialog,.t-lean .inp,.t-lean .ed-preview{border-radius:0}
+.t-lean .list{gap:0;border-top:1px solid var(--line)}
+.t-lean .item{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.t-lean .q{padding:22px 0 6px;font-size:20px;font-weight:500}
+.t-lean .meta{padding:0 0 18px}
+.t-lean .answer{margin:0;border-top:0;padding-top:0}
+.t-lean .entry-actions{padding:0 0 12px}
+.t-lean .badge{background:none;padding:0;color:var(--muted);font-weight:500}
+.t-lean .cat{padding:0}
+.t-lean .cat.on{background:none;text-decoration:underline;text-underline-offset:4px}
+.t-lean .md-quote{background:none;padding:0;font-style:italic;color:var(--muted)}
+.t-lean .dialog{border:1px solid var(--fg)}
+.t-aurora .top,.t-aurora .side,.t-aurora .item,.t-aurora .empty{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.t-aurora .item:hover{border-color:rgba(141,238,228,.35)}
+.t-aurora .item.open{border-color:rgba(141,238,228,.42);box-shadow:0 24px 60px -24px rgba(124,231,220,.38)}
+.t-aurora .logo{box-shadow:0 0 28px rgba(124,231,220,.55)}
+.t-aurora .title{font-size:27px;letter-spacing:-.02em}
+.t-aurora .overlay{background:rgba(3,4,10,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion: reduce){.faq *{transition:none !important}}
+</style>
+</helmet>
+<div class="faq t-{{ theme }}" onPointerMove="{{ onPointer }}">
+<sc-if value="{{ isAurora }}" hint-placeholder-val="{{ false }}"><canvas ref="{{ setCanvas }}" class="gl" aria-hidden="true"></canvas></sc-if>
+<div class="shell">
+<header class="top">
+<div class="brand">
+<div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"></path><path d="M12 17h.01"></path></svg></div>
+<div>
+<p class="eyebrow">Knowledge base</p>
+<h1 class="title">{{ title }}</h1>
+</div>
+</div>
+<div class="search">
+<label for="faq-q" class="sr">Search the FAQ</label>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="faq-q" type="search" placeholder="Search questions, answers and tags" autocomplete="off" value="{{ query }}" onChange="{{ onQuery }}">
+</div>
+<div class="actions">
+<div class="seg" role="group" aria-label="View style">
+<sc-for list="{{ themes }}" as="t" hint-placeholder-count="3"><button type="button" class="seg-btn {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+</div>
+<button type="button" class="btn primary" onClick="{{ openNew }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New entry</button>
+</div>
+</header>
+<div class="filebar">
+<span class="file-status" role="status" title="{{ srcTitle }}">{{ fileStatus }}</span>
+<button type="button" class="btn ghost" onClick="{{ openFile }}">Open…</button>
+<button type="button" class="btn ghost" title="{{ saveHint }}" onClick="{{ save }}">Save</button>
+<button type="button" class="btn ghost" onClick="{{ download }}">Download</button>
+<button type="button" class="btn ghost" onClick="{{ openImport }}">Import</button>
+<button type="button" class="btn ghost" onClick="{{ openExport }}">Export</button>
+<label class="auto" title="Write every change to the file Save uses: the dev server's file, or one you opened or saved in Chrome/Edge"><input type="checkbox" checked="{{ autosave }}" onChange="{{ toggleAutosave }}"> Auto-save</label>
+</div>
+<sc-if value="{{ hasGlError }}" hint-placeholder-val="{{ false }}"><p class="banner" role="alert">{{ glError }}</p></sc-if>
+<div class="body">
+<aside class="side">
+<nav aria-label="Categories">
+<h2 class="side-h">Categories</h2>
+<ul class="cats">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><li><button type="button" class="cat {{ c.cls }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}"><span>{{ c.label }}</span><span class="count">{{ c.count }}</span></button></li></sc-for>
+</ul>
+</nav>
+<div>
+<h2 class="side-h">Tags</h2>
+<div class="tags">
+<sc-for list="{{ tagChips }}" as="tg" hint-placeholder-count="8"><button type="button" class="chip {{ tg.cls }}" aria-pressed="{{ tg.pressed }}" onClick="{{ tg.toggle }}">#{{ tg.label }}<span class="count">{{ tg.count }}</span></button></sc-for>
+</div>
+<sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="link-btn" onClick="{{ clearFilters }}">Clear filters</button></sc-if>
+</div>
+</aside>
+<main class="main">
+<p class="summary" aria-live="polite">{{ summary }}</p>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="empty">
+<p class="empty-h">Nothing matches yet.</p>
+<p class="empty-p">Try fewer words or clear the filters — or write the answer yourself.</p>
+<button type="button" class="btn primary" onClick="{{ openNewFromQuery }}">{{ addLabel }}</button>
+</div>
+</sc-if>
+<ol class="list">
+<sc-for list="{{ entries }}" as="e" hint-placeholder-count="6">
+<li class="item {{ e.cls }}">
+<h3 class="q-wrap"><button type="button" class="q" aria-expanded="{{ e.isOpen }}" aria-controls="{{ e.panelId }}" onClick="{{ e.toggle }}"><span><sc-for list="{{ e.qSegs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if></sc-for></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3>
+<div class="meta"><span class="badge">{{ e.category }}</span><sc-for list="{{ e.tags }}" as="tg" hint-placeholder-count="2"><span class="mini-tag">#{{ tg.label }}</span></sc-for></div>
+<sc-if value="{{ e.isOpen }}" hint-placeholder-val="{{ false }}">
+<div class="answer" id="{{ e.panelId }}">
+<sc-for list="{{ e.blocks }}" as="b" hint-placeholder-count="2">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
+<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
+<sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre class="md-pre"><code>{{ b.text }}</code></pre></sc-if>
+</sc-for>
+</div>
+<div class="entry-actions">
+<button type="button" class="link-btn" onClick="{{ e.edit }}">Edit</button>
+<sc-if value="{{ e.notConfirming }}" hint-placeholder-val="{{ true }}"><button type="button" class="link-btn" onClick="{{ e.askDelete }}">Delete</button></sc-if>
+<sc-if value="{{ e.confirming }}" hint-placeholder-val="{{ false }}"><span class="confirm">Delete this entry?</span><button type="button" class="link-btn" onClick="{{ e.remove }}">Yes, delete</button><button type="button" class="link-btn" onClick="{{ e.cancelDelete }}">Keep it</button></sc-if>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+</main>
+</div>
+</div>
+<sc-if value="{{ hasEditor }}" hint-placeholder-val="{{ false }}">
+<div class="overlay" onKeyDown="{{ onEditorKey }}">
+<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="ed-h">
+<div class="dlg-head"><h2 class="dlg-title" id="ed-h">{{ editor.heading }}</h2><button type="button" class="icon-btn" aria-label="Close editor" onClick="{{ closeEditor }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="ed-grid">
+<div class="ed-form">
+<label class="fld" for="ed-q">Question</label>
+<input id="ed-q" class="inp" type="text" value="{{ editor.question }}" onChange="{{ onEdQuestion }}" placeholder="How do I…?">
+<div class="row2">
+<div><label class="fld" for="ed-c">Category</label><input id="ed-c" class="inp" type="text" list="ed-cats" value="{{ editor.category }}" onChange="{{ onEdCategory }}" placeholder="e.g. Basics"><datalist id="ed-cats"><sc-for list="{{ catNames }}" as="cn" hint-placeholder-count="3"><option value="{{ cn.label }}"></option></sc-for></datalist></div>
+<div><label class="fld" for="ed-t">Tags <span class="hint">comma-separated</span></label><input id="ed-t" class="inp" type="text" value="{{ editor.tags }}" onChange="{{ onEdTags }}" placeholder="search, export"></div>
+</div>
+<label class="fld" for="ed-a">Answer <span class="hint">markdown</span></label>
+<textarea id="ed-a" class="inp" rows="14" value="{{ editor.answer }}" onChange="{{ onEdAnswer }}"></textarea>
+</div>
+<div class="ed-preview">
+<p class="side-h">Preview</p>
+<sc-if value="{{ editor.hasPreviewHint }}" hint-placeholder-val="{{ false }}"><p class="preview-empty">Start writing the answer to see it rendered here.</p></sc-if>
+<sc-if value="{{ editor.hasPreviewError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ editor.previewError }}</p></sc-if>
+<sc-if value="{{ editor.hasPreview }}" hint-placeholder-val="{{ false }}">
+<div class="answer">
+<sc-for list="{{ editor.blocks }}" as="b" hint-placeholder-count="2">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
+<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
+<sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre class="md-pre"><code>{{ b.text }}</code></pre></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ editor.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ editor.error }}</p></sc-if>
+<div class="dlg-foot">
+<button type="button" class="btn ghost" onClick="{{ closeEditor }}">Cancel</button>
+<button type="button" class="btn primary" onClick="{{ saveEditor }}">Save entry</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasMd }}" hint-placeholder-val="{{ false }}">
+<div class="overlay" onKeyDown="{{ onMdKey }}">
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="md-h">
+<div class="dlg-head"><h2 class="dlg-title" id="md-h">{{ md.heading }}</h2><button type="button" class="icon-btn" aria-label="Close" onClick="{{ closeMd }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<p class="dlg-note">{{ md.note }}</p>
+<label class="sr" for="md-text">FAQ markdown</label>
+<textarea id="md-text" class="inp" rows="18" value="{{ md.text }}" onChange="{{ onMdText }}" placeholder="# Help &amp; FAQ"></textarea>
+<sc-if value="{{ md.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ md.error }}</p></sc-if>
+<sc-if value="{{ md.hasStatus }}" hint-placeholder-val="{{ false }}"><p class="ok" role="status">{{ md.status }}</p></sc-if>
+<div class="dlg-foot">
+<button type="button" class="btn ghost" onClick="{{ closeMd }}">Close</button>
+<sc-if value="{{ md.isExport }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ copyMd }}">Copy markdown</button></sc-if>
+<sc-if value="{{ md.isImport }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ applyImport }}">Replace FAQ</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"defaultTheme":{"editor":"enum","options":["classic","lean","aurora"],"default":"classic","section":"View"},"motion":{"editor":"boolean","default":true,"section":"Aurora"},"seed":{"editor":"int","min":0,"max":99,"step":1,"default":7,"section":"Aurora"},"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.glCtx = null;
+    // The file: ?src (not kept in this browser), else the copy kept in this browser, else the starter entries.
+    const p = Component.fromQuery(location.search);
+    const K = Component.KEYS();
+    this.src = p.src;
+    this.writable = null;   // the ?src URL when the server that sent it takes it back (make dev)
+    this.fileHandle = null; // a file opened or saved in Chrome/Edge: Save writes back to it
+    this.saving = Promise.resolve();
+    const savedTheme = Component.load(K.theme);
+    this.state = {
+      ...Component.initialState(),
+      theme: p.theme ?? (Component.THEMES().some((t) => t.id === savedTheme) ? savedTheme : null),
+      query: p.query,
+      autosave: Component.load(K.autosave) === '1',
+      note: null, // the last file action's result; otherwise the status line describes where the FAQ lives
+    };
+    const kept = this.src === null ? Component.load(K.md) : null;
+    if (kept !== null) {
+      try {
+        const f = Component.parseFaq(kept);
+        this.state = { ...this.state, title: f.title, entries: f.entries, nextId: f.entries.length + 1 };
+      } catch (err) {
+        this.state.note = "The copy kept in this browser doesn't read (" + err.message + '); showing the starter FAQ.';
+      }
+    }
+
+    // Stable callback ref: React calls it with the canvas on mount, null on unmount.
+    this.setCanvas = (el) => {
+      if (el) this.startGl(el);
+      else this.stopGl();
+    };
+    this.onPointer = (ev) => {
+      const ctx = this.glCtx;
+      if (!ctx) return;
+      const r = ctx.canvas.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      ctx.mouse = [(ev.clientX - r.left) / r.width, 1 - (ev.clientY - r.top) / r.height];
+      if (!ctx.animate) ctx.render(0);
+    };
+  }
+
+  componentDidMount() {
+    this.kept = { title: this.state.title, entries: this.state.entries };
+    this.onKey = (ev) => {
+      if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && ev.key.toLowerCase() === 's') { ev.preventDefault(); this.save(); }
+    };
+    window.addEventListener('keydown', this.onKey);
+    if (this.src !== null) {
+      const src = this.src;
+      this.openUrl(src).catch((err) => { this.src = null; this.setState({ note: "Can't load " + src + ': ' + err.message }); });
+    }
+  }
+
+  /** Keeps each change (in this browser, and with Auto-save in the file Save uses) and the address bar in step. */
+  componentDidUpdate() {
+    const s = this.state;
+    if (s.title !== this.kept.title || s.entries !== this.kept.entries) {
+      this.kept = { title: s.title, entries: s.entries };
+      const text = Component.serializeFaq(s.title, s.entries);
+      const blocked = this.src === null && !Component.keep(Component.KEYS().md, text);
+      this.setState({ note: blocked ? 'Not kept: this browser blocked storage. Save or Download to keep changes.' : null });
+      if (s.autosave && this.hasTarget()) {
+        window.clearTimeout(this.autosaveTimer);
+        this.autosaveTimer = window.setTimeout(() => this.save(), 500);
+      }
+    }
+    const next = Component.toQuery(this.src, s, location.search);
+    if (next !== location.search) history.replaceState(null, '', location.pathname + next + location.hash);
+  }
+
+  componentWillUnmount() {
+    this.stopGl();
+    window.removeEventListener('keydown', this.onKey);
+    window.clearTimeout(this.autosaveTimer);
+  }
+
+  // ───────────────────────── pure data helpers ─────────────────────────
+
+  static THEMES() {
+    return [
+      { id: 'classic', label: 'Classic' },
+      { id: 'lean', label: 'Lean' },
+      { id: 'aurora', label: 'Aurora' },
+    ];
+  }
+
+  static entry(id, question, category, tags, answerLines) {
+    return { id, question, category, tags, answer: answerLines.join('\n') };
+  }
+
+  static starterEntries() {
+    const E = Component.entry;
+    return [
+      E('e1', 'What is this FAQ?', 'Basics', ['overview'], [
+        'A small, wiki-style knowledge base. Every entry is a question with a **markdown** answer, one *category* and any number of tags.',
+        '',
+        'Anyone viewing it can search, filter, add and edit entries, then export the whole thing as a single `.md` file.',
+      ]),
+      E('e2', 'How do I find an answer quickly?', 'Basics', ['search'], [
+        'Type in the search box. Every word you type must appear somewhere in the entry: its question, answer, category or tags.',
+        '',
+        '- Question matches rank highest, then tags, then answer text',
+        '- Matching words are highlighted',
+        '- Entries that match open automatically',
+        '',
+        'Clear the box to return to the normal order.',
+      ]),
+      E('e3', 'What is the difference between categories and tags?', 'Organising', ['categories', 'tags'], [
+        'A **category** is the one shelf an entry lives on. Pick it in the left column to browse a section.',
+        '',
+        '**Tags** cut across categories. An entry can carry several, so use them for topics that turn up in many places, like `export` or `troubleshooting`.',
+      ]),
+      E('e4', 'Can I filter by more than one tag?', 'Organising', ['tags', 'search'], [
+        'Yes. Selecting several tags narrows the list to entries that carry **all** of them. Combine that with a category and a search for very precise results.',
+        '',
+        'Use *Clear filters* under the tag list to start again.',
+      ]),
+      E('e5', 'Which markdown can I use in answers?', 'Writing', ['markdown', 'editing'], [
+        'Answers support the everyday subset:',
+        '',
+        '- **Bold**, *italic* and `inline code`',
+        '- Links such as [CommonMark](https://commonmark.org)',
+        '- Bulleted and numbered lists',
+        '- Sub-headings with `###`, and quotes with `>`',
+        '- Fenced code blocks',
+        '',
+        '```',
+        '### Example',
+        'A line with **bold** text.',
+        '```',
+        '',
+        'Links must start with `https://` or `http://`. Anything else is rejected when you save.',
+      ]),
+      E('e6', 'How do I add or edit an entry?', 'Writing', ['editing', 'wiki'], [
+        '1. Press **New entry** in the header, or **Edit** under any open answer',
+        '2. Write the question, choose a category and add comma-separated tags',
+        '3. Write the answer in markdown; the preview updates as you type',
+        '4. Press **Save entry**',
+        '',
+        'If a search finds nothing, you can turn the search text straight into a new question.',
+      ]),
+      E('e7', 'What do Classic, Lean and Aurora change?', 'Views', ['views', 'webgl'], [
+        'Only the presentation. The entries stay the same.',
+        '',
+        '- **Classic**: a familiar help-centre layout with cards',
+        '- **Lean**: type and hairlines, nothing else',
+        '- **Aurora**: a live WebGL background that drifts and follows your pointer, under frosted panels',
+      ]),
+      E('e8', 'Why is the Aurora background missing?', 'Views', ['webgl', 'troubleshooting'], [
+        'Aurora draws with WebGL. If the browser cannot provide it, a message appears at the top saying why. Nothing is hidden or swapped out quietly.',
+        '',
+        'If your system is set to reduce motion, the background is drawn once and stays still.',
+      ]),
+      E('e9', 'How do I keep my changes?', 'Saving', ['export', 'wiki'], [
+        'Edits live in this page until it reloads. To keep them:',
+        '',
+        '1. Press **Export .md** and copy the markdown',
+        '2. Save it wherever you keep docs, or commit it to a repo',
+        '3. Later, press **Import** and paste it back to restore the FAQ',
+        '',
+        '> Import replaces every entry, so export first if you want a backup.',
+      ]),
+      E('e10', 'What does the exported file look like?', 'Saving', ['export', 'markdown'], [
+        'One plain markdown file. Each entry starts with a `##` question, then its category and tags, a blank line, and the answer:',
+        '',
+        '```',
+        '# Help & FAQ',
+        '',
+        '## How do I find an answer quickly?',
+        'category: Basics',
+        'tags: search',
+        '',
+        'Type in the search box…',
+        '```',
+        '',
+        'Inside answers, use `###` or smaller for headings so they are not mistaken for new questions.',
+      ]),
+    ];
+  }
+
+  static initialState() {
+    const entries = Component.starterEntries();
+    return {
+      title: 'Help & FAQ',
+      entries,
+      nextId: entries.length + 1,
+      query: '',
+      category: null,
+      tags: [],
+      theme: null,        // null = use the defaultTheme prop
+      open: {},           // id -> explicit open/closed choice
+      editor: null,
+      md: null,
+      pendingDelete: null,
+      glError: null,
+    };
+  }
+
+  static tokenize(q) {
+    return q.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  static splitTags(str) {
+    const out = [];
+    str.split(',').forEach((raw) => {
+      const t = raw.trim().replace(/^#/, '').toLowerCase().replace(/\s+/g, '-');
+      if (t && !out.includes(t)) out.push(t);
+    });
+    return out;
+  }
+
+  // Score an entry against search tokens; null = no match.
+  static matchScore(e, tokens) {
+    if (tokens.length === 0) return 0;
+    const q = e.question.toLowerCase();
+    const a = e.answer.toLowerCase();
+    const c = e.category.toLowerCase();
+    let score = 0;
+    for (const tok of tokens) {
+      const inQ = q.includes(tok);
+      const inT = e.tags.some((t) => t.includes(tok));
+      const inC = c.includes(tok);
+      const inA = a.includes(tok);
+      if (!inQ && !inT && !inC && !inA) return null;
+      score += (inQ ? 3 : 0) + (inT ? 2 : 0) + (inC ? 1 : 0) + (inA ? 1 : 0);
+    }
+    return score;
+  }
+
+  static filterEntries(entries, f) {
+    return entries
+      .map((e, i) => ({ e, i, score: Component.matchScore(e, f.tokens) }))
+      .filter((x) => x.score !== null)
+      .filter((x) => f.category === null || x.e.category === f.category)
+      .filter((x) => f.tags.every((t) => x.e.tags.includes(t)))
+      .sort((x, y) => (y.score - x.score) || (x.i - y.i))
+      .map((x) => x.e);
+  }
+
+  static categoriesOf(entries) {
+    const order = [];
+    const counts = {};
+    entries.forEach((e) => {
+      if (!(e.category in counts)) { order.push(e.category); counts[e.category] = 0; }
+      counts[e.category] += 1;
+    });
+    return order.map((name) => ({ name, count: counts[name] }));
+  }
+
+  static tagsOf(entries) {
+    const counts = {};
+    entries.forEach((e) => e.tags.forEach((t) => { counts[t] = (counts[t] || 0) + 1; }));
+    return Object.keys(counts).sort().map((name) => ({ name, count: counts[name] }));
+  }
+
+  // Drop filters that no longer point at anything after entries change.
+  static normalizeFilters(entries, category, tags) {
+    const cats = new Set(entries.map((e) => e.category));
+    const all = new Set(entries.flatMap((e) => e.tags));
+    return {
+      category: category !== null && cats.has(category) ? category : null,
+      tags: tags.filter((t) => all.has(t)),
+    };
+  }
+
+  // ───────────────────────── markdown ─────────────────────────
+
+  static seg(kind, text, href) {
+    return {
+      text, href: href || '',
+      isText: kind === 'text', isMark: kind === 'mark', isStrong: kind === 'strong',
+      isEm: kind === 'em', isCode: kind === 'code', isLink: kind === 'link',
+    };
+  }
+
+  static parseInline(text) {
+    const S = Component.seg;
+    const re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*|(?<![\w])_[^_\s][^_]*_(?![\w]))|(\[([^\]]+)\]\(([^)\s]+)\))/g;
+    const out = [];
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) out.push(S('text', text.slice(last, m.index)));
+      if (m[1]) out.push(S('code', m[1].slice(1, -1)));
+      else if (m[2]) out.push(S('strong', m[2].slice(2, -2)));
+      else if (m[3]) out.push(S('em', m[3].slice(1, -1)));
+      else if (m[4]) {
+        if (!/^https?:\/\//i.test(m[6])) {
+          throw new Error('Link "' + m[5] + '" must start with http:// or https:// (found "' + m[6] + '").');
+        }
+        out.push(S('link', m[5], m[6]));
+      } else throw new Error('bug: inline match without a group');
+      last = re.lastIndex;
+    }
+    if (last < text.length) out.push(S('text', text.slice(last)));
+    return out;
+  }
+
+  static isBlockStart(line) {
+    return /^```/.test(line) || /^#{1,6}\s+/.test(line) || /^>\s?/.test(line) ||
+      /^\s*[-*+]\s+/.test(line) || /^\s*\d+[.)]\s+/.test(line);
+  }
+
+  // Markdown answer -> raw blocks. Throws on structural errors.
+  static parseBlocks(md) {
+    const lines = md.replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^\s*$/.test(line)) { i += 1; continue; }
+      if (/^```/.test(line)) {
+        const start = i + 1;
+        const buf = [];
+        i += 1;
+        while (i < lines.length && !/^```\s*$/.test(lines[i])) { buf.push(lines[i]); i += 1; }
+        if (i >= lines.length) throw new Error('The code block opened on line ' + start + ' is never closed with ```.');
+        i += 1;
+        out.push({ kind: 'code', text: buf.join('\n') });
+        continue;
+      }
+      const h = line.match(/^#{1,6}\s+(.*)$/);
+      if (h) { out.push({ kind: 'h', text: h[1].trim() }); i += 1; continue; }
+      if (/^>\s?/.test(line)) {
+        const buf = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) { buf.push(lines[i].replace(/^>\s?/, '')); i += 1; }
+        out.push({ kind: 'quote', text: buf.join(' ') });
+        continue;
+      }
+      const listKind = /^\s*[-*+]\s+/.test(line) ? 'ul' : (/^\s*\d+[.)]\s+/.test(line) ? 'ol' : null);
+      if (listKind !== null) {
+        const itemRe = listKind === 'ul' ? /^\s*[-*+]\s+/ : /^\s*\d+[.)]\s+/;
+        const items = [];
+        while (i < lines.length && itemRe.test(lines[i])) { items.push(lines[i].replace(itemRe, '')); i += 1; }
+        out.push({ kind: listKind, items });
+        continue;
+      }
+      const buf = [];
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !Component.isBlockStart(lines[i])) { buf.push(lines[i].trim()); i += 1; }
+      if (buf.length === 0) throw new Error('bug: paragraph parser made no progress at line ' + (i + 1));
+      out.push({ kind: 'p', text: buf.join(' ') });
+    }
+    return out;
+  }
+
+  static escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  static highlight(segs, tokens) {
+    if (tokens.length === 0) return segs;
+    const re = new RegExp('(' + tokens.map(Component.escapeRe).join('|') + ')', 'gi');
+    const out = [];
+    segs.forEach((s) => {
+      if (!s.isText) { out.push(s); return; }
+      s.text.split(re).forEach((part, idx) => {
+        if (part === '') return;
+        out.push(Component.seg(idx % 2 === 1 ? 'mark' : 'text', part));
+      });
+    });
+    return out;
+  }
+
+  // Raw blocks -> template view objects.
+  static blocksView(blocks, tokens) {
+    const inl = (t) => Component.highlight(Component.parseInline(t), tokens);
+    return blocks.map((b) => {
+      const v = { isP: false, isH: false, isUl: false, isOl: false, isQuote: false, isCode: false, segs: [], items: [], text: '' };
+      switch (b.kind) {
+        case 'p': return { ...v, isP: true, segs: inl(b.text) };
+        case 'h': return { ...v, isH: true, segs: inl(b.text) };
+        case 'quote': return { ...v, isQuote: true, segs: inl(b.text) };
+        case 'ul': return { ...v, isUl: true, items: b.items.map((t) => ({ segs: inl(t) })) };
+        case 'ol': return { ...v, isOl: true, items: b.items.map((t) => ({ segs: inl(t) })) };
+        case 'code': return { ...v, isCode: true, text: b.text };
+        default: throw new Error('bug: unknown block kind "' + b.kind + '"');
+      }
+    });
+  }
+
+  // Throws a readable Error if the entry can't be saved or round-tripped.
+  static validateEntry(e, where) {
+    if (e.question === '') throw new Error(where + ' needs a question.');
+    if (/\n/.test(e.question)) throw new Error(where + ': the question must be a single line.');
+    if (e.category === '') throw new Error(where + ' needs a category.');
+    if (e.answer === '') throw new Error(where + ' needs an answer.');
+    let inFence = false;
+    e.answer.split('\n').forEach((line, n) => {
+      if (/^```/.test(line)) inFence = !inFence;
+      else if (!inFence && /^##(?!#)\s/.test(line)) {
+        throw new Error(where + ', answer line ' + (n + 1) + ': "##" starts a new question in the exported file. Use "###" for headings inside an answer.');
+      }
+    });
+    Component.blocksView(Component.parseBlocks(e.answer), []);
+  }
+
+  static serializeFaq(title, entries) {
+    const body = entries.map((e) => [
+      '## ' + e.question,
+      'category: ' + e.category,
+      'tags: ' + e.tags.join(', '),
+      '',
+      e.answer.trim(),
+      '',
+    ].join('\n'));
+    return ['# ' + title, '', body.join('\n')].join('\n');
+  }
+
+  static parseFaq(md) {
+    const lines = md.replace(/\r\n?/g, '\n').split('\n');
+    let title = null;
+    const raw = [];
+    let cur = null;
+    let inFence = false;
+    lines.forEach((line, n) => {
+      const ln = n + 1;
+      if (!inFence && /^##(?!#)\s+/.test(line)) {
+        cur = { question: line.replace(/^##\s+/, '').trim(), line: ln, meta: true, category: null, tags: [], body: [] };
+        raw.push(cur);
+        return;
+      }
+      if (cur === null) {
+        if (/^\s*$/.test(line)) return;
+        const h = line.match(/^#\s+(.+)$/);
+        if (h && title === null) { title = h[1].trim(); return; }
+        throw new Error('Line ' + ln + ': expected "# Title" or "## Question", found "' + line.slice(0, 48) + '".');
+      }
+      if (cur.meta) {
+        const m = line.match(/^(category|tags)\s*:\s*(.*)$/i);
+        if (m) {
+          if (m[1].toLowerCase() === 'category') cur.category = m[2].trim();
+          else cur.tags = Component.splitTags(m[2]);
+          return;
+        }
+        cur.meta = false;
+        if (/^\s*$/.test(line)) return;
+      }
+      if (/^```/.test(line)) inFence = !inFence;
+      cur.body.push(line);
+    });
+    if (inFence) throw new Error('An answer has a ``` code block that is never closed.');
+    if (raw.length === 0) throw new Error('No entries found. Each entry starts with a "## Question" line.');
+    const entries = raw.map((r, i) => {
+      if (r.category === null) throw new Error('Entry "' + r.question + '" (line ' + r.line + ') has no "category:" line.');
+      const e = { id: 'e' + (i + 1), question: r.question, category: r.category, tags: r.tags, answer: r.body.join('\n').trim() };
+      Component.validateEntry(e, 'Entry "' + r.question + '" (line ' + r.line + ')');
+      return e;
+    });
+    return { title: title === null ? 'Help & FAQ' : title, entries };
+  }
+
+  // ───────────────────────── WebGL edge ─────────────────────────
+
+  static VERT() {
+    return 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
+  }
+
+  static FRAG() {
+    return [
+      'precision mediump float;',
+      'uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uSeed;',
+      'float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
+      'float noise(vec2 p){ vec2 i=floor(p); vec2 f=fract(p);',
+      '  float a=hash(i); float b=hash(i+vec2(1.,0.)); float c=hash(i+vec2(0.,1.)); float d=hash(i+vec2(1.,1.));',
+      '  vec2 u=f*f*(3.-2.*f); return mix(a,b,u.x)+(c-a)*u.y*(1.-u.x)+(d-b)*u.x*u.y; }',
+      'float fbm(vec2 p){ float v=0.; float a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.03; a*=.5; } return v; }',
+      'void main(){',
+      '  vec2 p = (gl_FragCoord.xy - .5*uRes) / uRes.y;',
+      '  float t = uTime*.05 + uSeed*13.7;',
+      '  vec2 m = (uMouse - .5) * vec2(uRes.x/uRes.y, 1.);',
+      '  float d = length(p - m);',
+      '  vec2 q = vec2(fbm(p*1.5 + vec2(t, -t*.6)), fbm(p*1.5 + vec2(3.1 - t*.8, t)));',
+      '  float n = fbm(p*2.1 + q*1.9 + vec2(0., t*1.6) + (m - p)*.18*exp(-d*2.5));',
+      '  float wave = abs(p.y + .22*sin(p.x*1.8 + t*2.4) - .05);',
+      '  float band = smoothstep(.32,.86,n) * (1. - smoothstep(0., 1.05, wave));',
+      '  vec3 teal = vec3(.10,.86,.80); vec3 violet = vec3(.48,.34,1.); vec3 rose = vec3(.96,.36,.66);',
+      '  vec3 col = mix(teal, violet, clamp(q.x*1.4-.2, 0., 1.));',
+      '  col = mix(col, rose, smoothstep(.55,.95,q.y)*.45);',
+      '  vec3 base = vec3(.027,.031,.06) + vec3(.02,.01,.05)*(1.-length(p)*.6);',
+      '  vec3 outc = base + col*band*.5 + col*.16*exp(-d*3.2);',
+      '  outc += (hash(gl_FragCoord.xy + fract(t)) - .5) * .018;',
+      '  gl_FragColor = vec4(outc, 1.);',
+      '}',
+    ].join('\n');
+  }
+
+  static compile(gl, type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || 'unknown compile error');
+    return sh;
+  }
+
+  static buildProgram(gl) {
+    const prog = gl.createProgram();
+    gl.attachShader(prog, Component.compile(gl, gl.VERTEX_SHADER, Component.VERT()));
+    gl.attachShader(prog, Component.compile(gl, gl.FRAGMENT_SHADER, Component.FRAG()));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'unknown link error');
+    return prog;
+  }
+
+  startGl(canvas) {
+    if (this.glCtx) this.stopGl();
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) {
+      this.setState({ glError: 'Aurora needs WebGL, and this browser or frame did not provide it. Switch to Classic or Lean, or open the page in a WebGL-capable browser.' });
+      return;
+    }
+    let prog;
+    try { prog = Component.buildProgram(gl); }
+    catch (err) {
+      this.setState({ glError: 'The Aurora shader failed to build on this device: ' + err.message });
+      return;
+    }
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    const loc = {
+      res: gl.getUniformLocation(prog, 'uRes'), time: gl.getUniformLocation(prog, 'uTime'),
+      mouse: gl.getUniformLocation(prog, 'uMouse'), seed: gl.getUniformLocation(prog, 'uSeed'),
+    };
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = {
+      canvas, gl, raf: 0, ro: null,
+      animate: (this.props.motion ?? true) && !reduce,
+      seed: Number(this.props.seed ?? 7),
+      mouse: [0.5, 0.65], smooth: [0.5, 0.65],
+      start: performance.now(),
+      render: null,
+    };
+    ctx.render = (now) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      const k = ctx.animate ? 0.06 : 1;
+      ctx.smooth = [ctx.smooth[0] + (ctx.mouse[0] - ctx.smooth[0]) * k, ctx.smooth[1] + (ctx.mouse[1] - ctx.smooth[1]) * k];
+      gl.uniform2f(loc.res, w, h);
+      gl.uniform1f(loc.time, ctx.animate ? (now - ctx.start) / 1000 : 0);
+      gl.uniform2f(loc.mouse, ctx.smooth[0], ctx.smooth[1]);
+      gl.uniform1f(loc.seed, ctx.seed);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    this.glCtx = ctx;
+    if (ctx.animate) {
+      const loop = (now) => { ctx.render(now); ctx.raf = requestAnimationFrame(loop); };
+      ctx.raf = requestAnimationFrame(loop);
+    } else {
+      ctx.render(0);
+      if (typeof ResizeObserver === 'function') {
+        ctx.ro = new ResizeObserver(() => ctx.render(0));
+        ctx.ro.observe(canvas);
+      }
+    }
+  }
+
+  stopGl() {
+    const ctx = this.glCtx;
+    if (!ctx) return;
+    cancelAnimationFrame(ctx.raf);
+    if (ctx.ro) ctx.ro.disconnect();
+    const lose = ctx.gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    this.glCtx = null;
+  }
+
+  // ───────────────────────── state transitions ─────────────────────────
+
+  editorFor(mode, src) {
+    return { mode, id: src.id, question: src.question, category: src.category, tags: src.tags, answer: src.answer, error: null };
+  }
+
+  openEditorNew(question) {
+    this.setState((st) => ({
+      editor: this.editorFor('new', { id: null, question, category: st.category === null ? '' : st.category, tags: st.tags.join(', '), answer: '' }),
+      md: null,
+    }));
+  }
+
+  openEditorEdit(e) {
+    this.setState({ editor: this.editorFor('edit', { id: e.id, question: e.question, category: e.category, tags: e.tags.join(', '), answer: e.answer }), md: null, pendingDelete: null });
+  }
+
+  patchEditor(patch) {
+    this.setState((st) => {
+      if (st.editor === null) throw new Error('bug: editor change with no editor open');
+      return { editor: { ...st.editor, ...patch, error: null } };
+    });
+  }
+
+  saveEditor() {
+    const ed = this.state.editor;
+    if (ed === null) throw new Error('bug: save with no editor open');
+    const draft = { question: ed.question.trim(), category: ed.category.trim(), tags: Component.splitTags(ed.tags), answer: ed.answer.trim() };
+    try { Component.validateEntry(draft, 'This entry'); }
+    catch (err) { this.setState({ editor: { ...ed, error: err.message } }); return; }
+    this.setState((st) => {
+      let entries;
+      let id;
+      if (ed.mode === 'new') {
+        id = 'e' + st.nextId;
+        entries = [...st.entries, { id, ...draft }];
+      } else if (ed.mode === 'edit') {
+        if (!st.entries.some((x) => x.id === ed.id)) throw new Error('bug: editing an entry that no longer exists (' + ed.id + ')');
+        id = ed.id;
+        entries = st.entries.map((x) => (x.id === id ? { id, ...draft } : x));
+      } else throw new Error('bug: unknown editor mode "' + ed.mode + '"');
+      const f = Component.normalizeFilters(entries, st.category, st.tags);
+      return {
+        entries, editor: null, category: f.category, tags: f.tags,
+        nextId: ed.mode === 'new' ? st.nextId + 1 : st.nextId,
+        open: { ...st.open, [id]: true },
+      };
+    });
+  }
+
+  removeEntry(id) {
+    this.setState((st) => {
+      const entries = st.entries.filter((x) => x.id !== id);
+      if (entries.length === st.entries.length) throw new Error('bug: deleting an entry that does not exist (' + id + ')');
+      const f = Component.normalizeFilters(entries, st.category, st.tags);
+      return { entries, pendingDelete: null, category: f.category, tags: f.tags };
+    });
+  }
+
+  toggleTag(t) {
+    this.setState((st) => ({ tags: st.tags.includes(t) ? st.tags.filter((x) => x !== t) : [...st.tags, t] }));
+  }
+
+  copyMarkdown() {
+    const md = this.state.md;
+    if (md === null || md.mode !== 'export') throw new Error('bug: copy with no export open');
+    const fail = (why) => this.setState((st) => ({ md: { ...st.md, status: null, error: 'Copy was blocked here (' + why + '). Select the text above and copy it yourself.' } }));
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') { fail('no clipboard access in this frame'); return; }
+    navigator.clipboard.writeText(md.text).then(
+      () => this.setState((st) => ({ md: { ...st.md, error: null, status: 'Copied to your clipboard.' } })),
+      (err) => fail(err && err.message ? err.message : String(err))
+    );
+  }
+
+  applyImport() {
+    const md = this.state.md;
+    if (md === null || md.mode !== 'import') throw new Error('bug: import with no import open');
+    let parsed;
+    try { parsed = Component.parseFaq(md.text); }
+    catch (err) { this.setState({ md: { ...md, status: null, error: err.message } }); return; }
+    this.setState({
+      title: parsed.title, entries: parsed.entries, nextId: parsed.entries.length + 1,
+      query: '', category: null, tags: [], open: {}, md: null, pendingDelete: null,
+    });
+  }
+
+  // ───────────────────────── files: ?src, browser copy, open / save / download ─────────────────────────
+
+  static KEYS() { return { md: 'faq.md', theme: 'faq.theme', autosave: 'faq.autosave' }; }
+  static load(key) { try { return window.localStorage.getItem(key); } catch (err) { return null; } } // blocked storage
+  static keep(key, value) { try { window.localStorage.setItem(key, value); return true; } catch (err) { return false; } }
+
+  /**
+   * ?src=<url>   the markdown to show (absolute, or relative to the page; GitHub file links work). Not kept in this browser.
+   * ?theme=<id>  classic | lean | aurora. Unknown values are ignored.
+   * ?q=<search>  the search box.
+   */
+  static fromQuery(search) {
+    const q = new URLSearchParams(search);
+    const theme = q.get('theme');
+    return { src: q.get('src'), theme: Component.THEMES().some((t) => t.id === theme) ? theme : null, query: q.get('q') ?? '' };
+  }
+
+  /** The query string for a state, keeping unrelated params. */
+  static toQuery(src, s, search) {
+    const q = new URLSearchParams(search);
+    for (const k of ['src', 'theme', 'q']) q.delete(k);
+    if (src !== null) q.set('src', src);
+    if (s.theme !== null) q.set('theme', s.theme);
+    if (s.query !== '') q.set('q', s.query);
+    const out = q.toString().replace(/%2F/gi, '/').replace(/%3A/gi, ':');
+    return out === '' ? '' : '?' + out;
+  }
+
+  /** An absolute URL to fetch; GitHub "blob" page links become their raw file. */
+  static rawUrl(raw, base) {
+    return new URL(raw.trim(), base).href.replace(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\//, 'https://raw.githubusercontent.com/$1/$2/');
+  }
+
+  static fileName(title) { return (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'faq') + '.md'; }
+
+  hasTarget() { return this.writable !== null || this.fileHandle !== null; }
+
+  /** Shows a FAQ in place of this one. src: the URL it came from (null for a local file, which then becomes the browser copy). Throws if it doesn't parse. */
+  adopt(text, src, writable) {
+    const f = Component.parseFaq(text);
+    // Recorded here rather than in componentDidUpdate, so the caller's note isn't cleared as an edit.
+    this.kept = { title: f.title, entries: f.entries };
+    if (src === null) Component.keep(Component.KEYS().md, text);
+    this.src = src;
+    this.writable = writable;
+    this.fileHandle = null;
+    this.setState({ title: f.title, entries: f.entries, nextId: f.entries.length + 1, query: '', category: null, tags: [], open: {}, editor: null, md: null, pendingDelete: null });
+  }
+
+  /** Fetches and shows a FAQ. Other hosts must allow CORS (GitHub Pages and raw.githubusercontent.com do). */
+  async openUrl(raw) {
+    const url = Component.rawUrl(raw, location.href);
+    this.setState({ note: 'Loading ' + raw + '…' });
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    if (/^\s*<(!doctype|html)/i.test(text)) throw new Error('that is a web page, not a markdown file');
+    this.adopt(text, raw, res.headers.get('x-faq-writable') !== null ? url : null);
+    this.setState({ note: null });
+  }
+
+  /** Opens a local .md. In Chrome/Edge it is opened for writing, so Save (and Auto-save) write back to it. */
+  async openFile() {
+    try {
+      let handle = null;
+      let file;
+      if (typeof window.showOpenFilePicker === 'function') {
+        [handle] = await window.showOpenFilePicker({ types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } }] });
+        file = await handle.getFile();
+      } else {
+        // ponytail: a cancelled picker leaves this promise pending; harmless, nothing waits on it
+        file = await new Promise((ok) => {
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = '.md,.markdown,text/markdown';
+          input.onchange = () => ok(input.files[0]);
+          input.click();
+        });
+      }
+      if (file === undefined) return;
+      this.adopt(await file.text(), null, null);
+      this.fileHandle = handle;
+      this.setState({ note: 'Opened ' + file.name + (handle !== null ? ': Save writes back to it' : '') });
+    } catch (err) {
+      if (err.name !== 'AbortError') this.setState({ note: "Can't open that file: " + err.message });
+    }
+  }
+
+  /** Writes the ?src file back on the dev server; else the file opened or picked once (Chrome, Edge); else downloads. One at a time. */
+  save() {
+    this.saving = this.saving.then(() => this.saveNow());
+    return this.saving;
+  }
+
+  async saveNow() {
+    const text = Component.serializeFaq(this.state.title, this.state.entries);
+    try {
+      if (this.writable !== null) {
+        const res = await fetch(this.writable, { method: 'PUT', headers: { 'content-type': 'text/markdown; charset=utf-8' }, body: text });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        this.setState({ note: this.writable.split('/').pop() + ' saved ' + new Date().toLocaleTimeString() });
+        return;
+      }
+      if (typeof window.showSaveFilePicker !== 'function') { this.download(); return; }
+      if (this.fileHandle === null) {
+        this.fileHandle = await window.showSaveFilePicker({ suggestedName: Component.fileName(this.state.title), types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md'] } }] });
+      }
+      const w = await this.fileHandle.createWritable();
+      await w.write(text);
+      await w.close();
+      this.setState({ note: this.fileHandle.name + ' saved ' + new Date().toLocaleTimeString() });
+    } catch (err) {
+      if (err.name !== 'AbortError') this.setState({ note: "Couldn't save: " + err.message });
+    }
+  }
+
+  download() {
+    const name = Component.fileName(this.state.title);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([Component.serializeFaq(this.state.title, this.state.entries)], { type: 'text/markdown;charset=utf-8' }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(a.href), 0);
+    this.setState({ note: 'Downloaded ' + name });
+  }
+
+  /** Where the FAQ lives, unless a file action just reported something. */
+  fileStatus() {
+    if (this.state.note !== null) return this.state.note;
+    if (this.writable !== null) return 'Editing ' + this.src + ' on the dev server: Save writes it back';
+    if (this.src !== null) return 'Opened from ' + this.src + ': not kept in this browser. Save or Download to keep changes.';
+    if (this.fileHandle !== null) return 'Editing ' + this.fileHandle.name + ' (also kept in this browser)';
+    return 'Kept in this browser. Save or Download for the .md';
+  }
+
+  // ───────────────────────── view model ─────────────────────────
+
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme !== null ? s.theme : (this.props.defaultTheme ?? 'classic');
+    if (!Component.THEMES().some((t) => t.id === theme)) throw new Error('bug: unknown theme "' + theme + '"');
+    const tokens = Component.tokenize(s.query);
+    const visible = Component.filterEntries(s.entries, { tokens, category: s.category, tags: s.tags });
+    const cats = Component.categoriesOf(s.entries);
+    const tagList = Component.tagsOf(s.entries);
+    if (s.category !== null && !cats.some((c) => c.name === s.category)) throw new Error('bug: active category "' + s.category + '" has no entries');
+
+    const filtering = tokens.length > 0 || s.category !== null || s.tags.length > 0;
+    const summary = filtering
+      ? 'Showing ' + visible.length + ' of ' + s.entries.length + (s.entries.length === 1 ? ' entry' : ' entries')
+      : s.entries.length + (s.entries.length === 1 ? ' entry' : ' entries') + ' · ' + cats.length + (cats.length === 1 ? ' category' : ' categories');
+
+    const entries = visible.map((e) => {
+      const isOpen = e.id in s.open ? s.open[e.id] : tokens.length > 0;
+      const confirming = s.pendingDelete === e.id;
+      return {
+        id: e.id,
+        panelId: 'ans-' + e.id,
+        qSegs: Component.highlight([Component.seg('text', e.question)], tokens),
+        blocks: isOpen ? Component.blocksView(Component.parseBlocks(e.answer), tokens) : [],
+        category: e.category,
+        tags: e.tags.map((t) => ({ label: t })),
+        isOpen,
+        cls: isOpen ? 'open' : '',
+        toggle: () => this.setState((st) => ({ open: { ...st.open, [e.id]: !isOpen } })),
+        edit: () => this.openEditorEdit(e),
+        confirming,
+        notConfirming: !confirming,
+        askDelete: () => this.setState({ pendingDelete: e.id }),
+        cancelDelete: () => this.setState({ pendingDelete: null }),
+        remove: () => this.removeEntry(e.id),
+      };
+    });
+
+    const ed = s.editor;
+    let editor = { heading: '', question: '', category: '', tags: '', answer: '', hasError: false, error: '', hasPreview: false, hasPreviewHint: false, hasPreviewError: false, previewError: '', blocks: [] };
+    if (ed !== null) {
+      let blocks = [];
+      let previewError = '';
+      if (ed.answer.trim() !== '') {
+        try { blocks = Component.blocksView(Component.parseBlocks(ed.answer), []); }
+        catch (err) { previewError = err.message; }
+      }
+      editor = {
+        heading: ed.mode === 'new' ? 'New entry' : 'Edit entry',
+        question: ed.question, category: ed.category, tags: ed.tags, answer: ed.answer,
+        hasError: ed.error !== null, error: ed.error === null ? '' : ed.error,
+        hasPreviewHint: ed.answer.trim() === '',
+        hasPreviewError: previewError !== '', previewError,
+        hasPreview: blocks.length > 0, blocks,
+      };
+    }
+
+    const m = s.md;
+    let md = { heading: '', note: '', text: '', isExport: false, isImport: false, hasError: false, error: '', hasStatus: false, status: '' };
+    if (m !== null) {
+      md = {
+        heading: m.mode === 'export' ? 'Export as markdown' : 'Import markdown',
+        note: m.mode === 'export'
+          ? 'The whole FAQ as one .md file. Copy it and keep it with your docs; Import restores it later.'
+          : 'Paste an exported FAQ. This replaces every current entry.',
+        text: m.text,
+        isExport: m.mode === 'export', isImport: m.mode === 'import',
+        hasError: m.error !== null, error: m.error === null ? '' : m.error,
+        hasStatus: m.status !== null, status: m.status === null ? '' : m.status,
+      };
+    }
+
+    const setMd = (patch) => this.setState((st) => {
+      if (st.md === null) throw new Error('bug: markdown panel change with no panel open');
+      return { md: { ...st.md, ...patch } };
+    });
+
+    return {
+      theme,
+      isAurora: theme === 'aurora',
+      setCanvas: this.setCanvas,
+      onPointer: this.onPointer,
+      hasGlError: theme === 'aurora' && s.glError !== null,
+      glError: s.glError === null ? '' : s.glError,
+      title: s.title,
+      query: s.query,
+      onQuery: (ev) => this.setState({ query: ev.target.value, pendingDelete: null }),
+      themes: Component.THEMES().map((t) => ({
+        label: t.id === 'aurora' ? 'Aurora · WebGL' : t.label,
+        cls: t.id === theme ? 'on' : '',
+        pressed: t.id === theme,
+        pick: () => { Component.keep(Component.KEYS().theme, t.id); this.setState({ theme: t.id, glError: null }); },
+      })),
+      fileStatus: this.fileStatus(),
+      srcTitle: this.src === null ? '' : this.src,
+      saveHint: (this.writable !== null ? 'Writes ' + this.writable.split('/').pop() : this.fileHandle !== null ? 'Writes ' + this.fileHandle.name : 'Save to a file') + ' (Ctrl/⌘ S)',
+      openFile: () => this.openFile(),
+      save: () => this.save(),
+      download: () => this.download(),
+      autosave: s.autosave,
+      toggleAutosave: (ev) => {
+        const on = ev.target.checked;
+        Component.keep(Component.KEYS().autosave, on ? '1' : '0');
+        this.setState({ autosave: on, note: on && !this.hasTarget() ? 'Auto-save starts once there is a file to write: Open one, or Save once' : null });
+      },
+      openImport: () => this.setState({ md: { mode: 'import', text: '', error: null, status: null }, editor: null }),
+      openExport: () => this.setState((st) => ({ md: { mode: 'export', text: Component.serializeFaq(st.title, st.entries), error: null, status: null }, editor: null })),
+      openNew: () => this.openEditorNew(''),
+      cats: [{ name: null, count: s.entries.length }].concat(cats).map((c) => ({
+        label: c.name === null ? 'All entries' : c.name,
+        count: c.count,
+        cls: s.category === c.name ? 'on' : '',
+        pressed: s.category === c.name,
+        pick: () => this.setState({ category: c.name }),
+      })),
+      catNames: cats.map((c) => ({ label: c.name })),
+      tagChips: tagList.map((t) => ({
+        label: t.name, count: t.count,
+        cls: s.tags.includes(t.name) ? 'on' : '',
+        pressed: s.tags.includes(t.name),
+        toggle: () => this.toggleTag(t.name),
+      })),
+      hasFilters: filtering,
+      clearFilters: () => this.setState({ query: '', category: null, tags: [] }),
+      summary,
+      isEmpty: visible.length === 0,
+      addLabel: s.query.trim() === '' ? 'Write a new entry' : 'Add “' + s.query.trim() + '” as a question',
+      openNewFromQuery: () => this.openEditorNew(s.query.trim()),
+      entries,
+      hasEditor: ed !== null,
+      editor,
+      onEdQuestion: (ev) => this.patchEditor({ question: ev.target.value }),
+      onEdCategory: (ev) => this.patchEditor({ category: ev.target.value }),
+      onEdTags: (ev) => this.patchEditor({ tags: ev.target.value }),
+      onEdAnswer: (ev) => this.patchEditor({ answer: ev.target.value }),
+      closeEditor: () => this.setState({ editor: null }),
+      saveEditor: () => this.saveEditor(),
+      onEditorKey: (ev) => { if (ev.key === 'Escape') this.setState({ editor: null }); },
+      hasMd: m !== null,
+      md,
+      onMdText: (ev) => setMd({ text: ev.target.value, error: null, status: null }),
+      closeMd: () => this.setState({ md: null }),
+      onMdKey: (ev) => { if (ev.key === 'Escape') this.setState({ md: null }); },
+      copyMd: () => this.copyMarkdown(),
+      applyImport: () => this.applyImport(),
+    };
+  }
+}
+</script>
+</body>
+</html>
