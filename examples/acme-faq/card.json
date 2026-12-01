@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "title": "Acme Help & FAQ",
+  "subtitle": "Questions & answers",
+  "status": {
+    "label": "10 tags",
+    "tone": "good"
+  },
+  "heading": {
+    "primary": "10",
+    "label": "questions"
+  },
+  "legend": [
+    {
+      "id": "editing",
+      "label": "#editing",
+      "color": "#2B57D0"
+    },
+    {
+      "id": "export",
+      "label": "#export",
+      "color": "#7C5CC4"
+    },
+    {
+      "id": "markdown",
+      "label": "#markdown",
+      "color": "#1F8A70"
+    },
+    {
+      "id": "search",
+      "label": "#search",
+      "color": "#C2410C"
+    }
+  ],
+  "report": {
+    "editing": 2,
+    "export": 2,
+    "markdown": 2,
+    "search": 2
+  },
+  "source": {
+    "label": "examples/acme-faq/faq.md",
+    "url": "https://aaronp.github.io/faq/?src=examples/acme-faq/faq.md"
+  },
+  "updated": "2026-12-01"
+}
