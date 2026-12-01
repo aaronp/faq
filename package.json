@@ -1,7 +1,6 @@
 {
   "name": "@pritzlaff/faq",
   "version": "0.1.0",
-  "private": true,
   "description": "A searchable FAQ driven by one markdown file, in one HTML page.",
   "repository": {
     "type": "git",
@@ -9,6 +8,17 @@
   },
   "homepage": "https://aaronp.github.io/faq/",
   "type": "module",
+  "bin": {
+    "faq": "bin/faq.mjs"
+  },
+  "files": [
+    "bin",
+    "index.html",
+    "public",
+    "card.mjs",
+    "server.mjs",
+    "spec.md"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -17,5 +27,8 @@
   },
   "devDependencies": {
     "vite": "^7.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

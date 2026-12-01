@@ -23,10 +23,9 @@ body{margin:0}
 .t-aurora{--bg:#07080F;--fg:#ECEEF8;--muted:#AAB0CA;--line:rgba(255,255,255,.13);--panel:rgba(12,14,28,.62);--input:rgba(255,255,255,.06);--hover:rgba(255,255,255,.07);--dialog:#0E1122;--accent:#7CE7DC;--accent-fg:#06121A;--accent-soft:rgba(124,231,220,.14);--accent-text:#8DEEE4;--code:rgba(255,255,255,.08);--mark:rgba(124,231,220,.30);--mark-fg:#FFFFFF;--font:'Inter',system-ui,sans-serif;--font-h:'Space Grotesk',system-ui,sans-serif;--radius:16px}
 .gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:32px 24px 72px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.top{position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;flex:none;border-radius:calc(var(--radius) - 2px);display:grid;place-items:center;background:var(--accent);color:var(--accent-fg)}
-.eyebrow{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .title{margin:0;font-family:var(--font-h);font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
 .search{position:relative;flex:1 1 300px;min-width:0}
 .search > svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
@@ -80,7 +79,7 @@ body{margin:0}
 .md-pre{margin:0 0 12px;padding:14px 16px;background:var(--code);border-radius:calc(var(--radius) - 4px);overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;white-space:pre}
 .md-code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:4px}
 .md-quote{margin:0 0 12px;padding:10px 14px;background:var(--accent-soft);border-radius:calc(var(--radius) - 4px)}
-.answer a,.ed-preview a{color:var(--accent-text)}
+.answer a,.intro-body a{color:var(--accent-text)}
 .mk{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px}
 .entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:0 20px 6px}
 .confirm{font-size:14px}
@@ -95,10 +94,6 @@ body{margin:0}
 .icon-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
 .icon-btn:hover{background:var(--hover);color:var(--fg)}
 .dlg-note{margin:0 0 12px;color:var(--muted);font-size:14px}
-.ed-grid{display:flex;flex-wrap:wrap;gap:24px}
-.ed-form{flex:1 1 380px;min-width:0}
-.ed-preview{flex:1 1 320px;min-width:0;padding:16px;background:var(--input);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px)}
-.ed-preview .answer{margin:0;border-top:0;padding-top:0}
 .preview-empty{margin:0;color:var(--muted);font-size:14px}
 .fld{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
 .hint{font-weight:400;color:var(--muted)}
@@ -107,9 +102,60 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 .err{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#FEF3F2;color:#7A271A;font-size:14px}
 .ok{margin:12px 0 0;font-size:14px;color:var(--accent-text);font-weight:600}
 .dlg-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
-.filebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.file-status{flex:1 1 240px;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.auto{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.menu-status{margin:0 0 4px;padding:8px 12px 10px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted);max-width:300px}
+.intro{margin:20px 2px 0}
+.intro-body{position:relative;width:fit-content;font-size:17px;line-height:1.6;max-width:78ch;padding-right:44px}
+.intro-pencil{position:absolute;top:-2px;right:0;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:var(--panel);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .2s}
+.intro-body:hover .intro-pencil{opacity:1;transition-delay:1s}
+.intro-pencil:focus-visible,.intro-pencil:hover{opacity:1;transition-delay:0s;color:var(--fg)}
+.intro-body .md-p:last-child{margin-bottom:4px}
+.intro-edit{min-height:32px;padding:0;font-size:13px;color:var(--muted)}
+.intro-edit:hover{color:var(--accent-text)}
+.intro-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border-radius:calc(var(--radius) - 2px);background:var(--fg);color:var(--bg);font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.menu{position:relative}
+.menu-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:250px;padding:6px;display:flex;flex-direction:column;background:var(--dialog);color:var(--fg);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.menu-item{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;border-radius:calc(var(--radius) - 6px);background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.menu-item:hover,.menu-item:focus-visible{background:var(--hover)}
+.menu-item svg,.menu-item input{flex:none;color:var(--muted)}
+.menu-label{flex:1}
+.menu-hint{font-size:12px;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-heading{margin:4px 0 0;padding:10px 12px 4px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drop-zone{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;min-height:140px;margin-top:8px;padding:20px;border:2px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center}
+.drop-zone.on{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+.open-url{margin-top:8px}
+.open-row{display:flex;gap:8px}
+.open-row .inp{flex:1;font-family:'JetBrains Mono',monospace;font-size:13.5px}
+.open-hint{margin:8px 0 0;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.title-btn{display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:text}
+.title-btn svg{flex:none;color:var(--muted);opacity:0;transition:opacity .15s}
+.title-btn:hover svg,.title-btn:focus-visible svg{opacity:1}
+.title-input{width:min(100%,520px);margin:-3px -9px;padding:2px 8px;font:inherit;letter-spacing:inherit;color:var(--fg);background:var(--input);border:1px solid var(--accent);border-radius:calc(var(--radius) - 4px)}
+.md-view{display:block}
+.md-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.md-head .side-h{margin:0}
+.md-actions{display:flex;gap:8px}
+.md-text{min-height:60vh}
+.md-err{margin:0 0 10px}
+.dialog.mid{max-width:760px}
+.md-field{margin-top:14px}
+.md-field-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:6px}
+.md-field-head .fld{margin:0}
+.md-tabs{display:inline-flex;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);overflow:hidden}
+.md-tab{height:30px;padding:0 12px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.md-tab+.md-tab{border-left:1px solid var(--line)}
+.md-tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.md-editor{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:var(--input);overflow:hidden}
+.md-editor:focus-within{border-color:var(--accent)}
+.md-fmtbar{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-bottom:1px solid var(--line)}
+.md-fmt{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:calc(var(--radius) - 6px);background:transparent;color:var(--fg);cursor:pointer;opacity:.75}
+.md-fmt:hover{opacity:1;background:var(--hover)}
+.md-fmt-sep{margin-right:8px}
+.md-editor textarea{width:100%;min-height:150px;padding:10px 12px;border:0;background:transparent;color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;resize:vertical;outline:none}
+.md-hint{margin:6px 0 0;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)}
+.md-preview{min-height:120px;padding:14px 16px;border:1px solid var(--line);border-radius:calc(var(--radius) - 4px);background:var(--input);cursor:text}
+.md-preview .answer{margin:0;padding:0;border-top:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .faq :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .t-classic .top,.t-classic .filters,.t-classic .item{box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -118,12 +164,12 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 .t-lean .top{background:none;border:0;border-bottom:2px solid var(--fg);border-radius:0;padding:0 0 24px}
 .t-lean .logo{display:none}
 .t-lean .title{font-size:44px;font-weight:600;letter-spacing:-.03em}
-.t-lean .eyebrow,.t-lean .count,.t-lean .side-h,.t-lean .summary,.t-lean .pill{font-family:'JetBrains Mono',monospace;letter-spacing:0}
+.t-lean .count,.t-lean .side-h,.t-lean .summary,.t-lean .pill{font-family:'JetBrains Mono',monospace;letter-spacing:0}
 .t-lean .search input{border:0;border-bottom:1px solid var(--fg);border-radius:0;background:none}
 .t-lean .seg{border:0;background:none;padding:0}
 .t-lean .seg-btn{border-radius:0;padding:0 8px}
 .t-lean .seg-btn.on{background:none;color:var(--fg);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.t-lean .btn,.t-lean .chip,.t-lean .empty,.t-lean .dialog,.t-lean .inp,.t-lean .ed-preview{border-radius:0}
+.t-lean .btn,.t-lean .md-editor,.t-lean .md-preview,.t-lean .md-tabs,.t-lean .menu-pop,.t-lean .drop-zone,.t-lean .chip,.t-lean .empty,.t-lean .dialog,.t-lean .inp{border-radius:0}
 .t-lean .list{gap:0;border-top:1px solid var(--line)}
 .t-lean .item{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .t-lean .q{padding:22px 0 6px;font-size:20px;font-weight:500}
@@ -150,8 +196,8 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <div class="brand">
 <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"></path><path d="M12 17h.01"></path></svg></div>
 <div>
-<p class="eyebrow">Knowledge base</p>
-<h1 class="title">{{ title }}</h1>
+<sc-if value="{{ notEditingTitle }}" hint-placeholder-val="{{ true }}"><h1 class="title"><button type="button" class="title-btn" title="Rename this FAQ" onClick="{{ editTitle }}">{{ title }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg></button></h1></sc-if>
+<sc-if value="{{ editingTitle }}" hint-placeholder-val="{{ false }}"><h1 class="title"><label class="sr" for="faq-title">FAQ title</label><input id="faq-title" class="title-input" type="text" autocomplete="off" autofocus onFocus="{{ selectAll }}" value="{{ titleDraft }}" onChange="{{ onTitle }}" onKeyDown="{{ onTitleKey }}" onBlur="{{ commitTitle }}"></h1></sc-if>
 </div>
 </div>
 <div class="search">
@@ -164,6 +210,23 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <div class="seg" role="group" aria-label="View style">
 <sc-for list="{{ themes }}" as="t" hint-placeholder-count="3"><button type="button" class="seg-btn {{ t.cls }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
 </div>
+<div class="menu">
+<button type="button" class="btn ghost" aria-haspopup="menu" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>File<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="menu-pop" role="menu">
+<p class="menu-status" title="{{ srcTitle }}">{{ fileStatus }}</p>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.newFaq }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span class="menu-label">New FAQ…</span></button>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.open }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg><span class="menu-label">Open…</span></button>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.save }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg><span class="menu-label">Save</span><span class="menu-hint">{{ saveKey }}</span></button>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.download }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg><span class="menu-label">Download</span><span class="menu-hint">{{ fileName }}</span></button>
+<p class="menu-heading">View</p>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.copyLink }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><span class="menu-label">Copy link</span><span class="menu-hint">theme, search, tags</span></button>
+<button type="button" role="menuitem" class="menu-item" onClick="{{ menu.toggleView }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"></path></svg><span class="menu-label">{{ viewToggleLabel }}</span></button>
+<p class="menu-heading">Saving</p>
+<label class="menu-item" title="Write every change to the file Save uses: the dev server's file, or one you opened or saved in Chrome/Edge"><input type="checkbox" checked="{{ autosave }}" onChange="{{ toggleAutosave }}"><span class="menu-label">Auto-save</span><span class="menu-hint">{{ autosaveHint }}</span></label>
+</div>
+</sc-if>
+</div>
 <button type="button" class="btn primary" onClick="{{ openNew }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New entry</button>
 </div>
 </header>
@@ -174,16 +237,66 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" class="link-btn" onClick="{{ clearFilters }}">Clear filters</button></sc-if>
 </div>
 </sc-if>
-<div class="filebar">
-<span class="file-status" role="status" title="{{ srcTitle }}">{{ fileStatus }}</span>
-<button type="button" class="btn ghost" onClick="{{ openFile }}">Open…</button>
-<button type="button" class="btn ghost" title="{{ saveHint }}" onClick="{{ save }}">Save</button>
-<button type="button" class="btn ghost" onClick="{{ download }}">Download</button>
-<button type="button" class="btn ghost" onClick="{{ openImport }}">Import</button>
-<button type="button" class="btn ghost" onClick="{{ openExport }}">Export</button>
-<label class="auto" title="Write every change to the file Save uses: the dev server's file, or one you opened or saved in Chrome/Edge"><input type="checkbox" checked="{{ autosave }}" onChange="{{ toggleAutosave }}"> Auto-save</label>
+<section class="intro" aria-label="Introduction" onKeyDown="{{ onIntroKey }}">
+<sc-if value="{{ intro.has }}" hint-placeholder-val="{{ true }}"><div class="intro-body">
+<button type="button" class="intro-pencil" aria-label="Edit introduction" title="Edit introduction" onClick="{{ editIntro }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg></button>
+<sc-for list="{{ intro.blocks }}" as="b" hint-placeholder-count="2">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
+<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
+<sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre class="md-pre"><code>{{ b.text }}</code></pre></sc-if>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{ intro.canAdd }}" hint-placeholder-val="{{ false }}"><button type="button" class="link-btn intro-edit" onClick="{{ editIntro }}">+ Add an introduction</button></sc-if>
+<sc-if value="{{ intro.editing }}" hint-placeholder-val="{{ false }}">
+<div class="md-field">
+<div class="md-field-head"><label class="fld" for="faq-intro">Introduction <span class="hint">markdown, shown above the questions</span></label>
+<div class="md-tabs" role="group" aria-label="Introduction view"><button type="button" class="md-tab" aria-pressed="{{ introEd.isWrite }}" onClick="{{ introEd.showWrite }}">Write</button><button type="button" class="md-tab" aria-pressed="{{ introEd.isPreview }}" onClick="{{ introEd.showPreview }}">Preview</button></div></div>
+<sc-if value="{{ introEd.isWrite }}" hint-placeholder-val="{{ true }}">
+<div class="md-editor">
+<div class="md-fmtbar" role="toolbar" aria-label="Formatting"><sc-for list="{{ introEd.formatButtons }}" as="fb" hint-placeholder-count="8"><button type="button" class="{{ fb.cls }}" tabindex="-1" aria-label="{{ fb.label }}" title="{{ fb.title }}" onMouseDown="{{ fb.keepFocus }}" onClick="{{ fb.apply }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ fb.d }}"></path></svg></button></sc-for></div>
+<textarea id="faq-intro" data-md="intro" rows="6" autofocus spellcheck="true" value="{{ introEd.text }}" onChange="{{ introEd.onText }}" onKeyDown="{{ introEd.onKey }}" placeholder="What this FAQ covers, and who to ask when it doesn&#39;t."></textarea>
 </div>
+<p class="md-hint">**bold** *italic* `code` [link](https://…) ### heading - list 1. list &gt; quote</p>
+</sc-if>
+<sc-if value="{{ introEd.isPreview }}" hint-placeholder-val="{{ false }}">
+<div class="md-preview" title="Click to edit" onClick="{{ introEd.editFromPreview }}">
+<sc-if value="{{ introEd.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ introEd.error }}</p></sc-if>
+<sc-if value="{{ introEd.isEmpty }}" hint-placeholder-val="{{ false }}"><p class="preview-empty">Nothing to preview yet. Click to write.</p></sc-if>
+<div class="answer">
+<sc-for list="{{ introEd.blocks }}" as="b" hint-placeholder-count="2">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
+<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
+<sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre class="md-pre"><code>{{ b.text }}</code></pre></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ intro.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ intro.error }}</p></sc-if>
+<div class="intro-foot"><button type="button" class="btn ghost" onClick="{{ cancelIntro }}">Cancel</button><button type="button" class="btn primary" onClick="{{ saveIntro }}">Save introduction</button></div>
+</sc-if>
+</section>
 <sc-if value="{{ hasGlError }}" hint-placeholder-val="{{ false }}"><p class="banner" role="alert">{{ glError }}</p></sc-if>
+<sc-if value="{{ isMarkdown }}" hint-placeholder-val="{{ false }}">
+<section class="main md-view" aria-labelledby="md-h">
+<div class="md-head">
+<h2 class="side-h" id="md-h">Markdown · {{ fileName }}</h2>
+<div class="md-actions"><button type="button" class="btn ghost" onClick="{{ copyMd }}">Copy</button><button type="button" class="btn primary" onClick="{{ showFaq }}">Show FAQ</button></div>
+</div>
+<p class="dlg-note">The whole FAQ as one file. Edits apply as you type; while a line doesn't read, the FAQ keeps its last good version.</p>
+<sc-if value="{{ hasMdError }}" hint-placeholder-val="{{ false }}"><p class="err md-err" role="alert">{{ mdError }}</p></sc-if>
+<label class="sr" for="md-text">FAQ markdown</label>
+<textarea id="md-text" class="inp md-text" rows="28" spellcheck="false" value="{{ mdText }}" onChange="{{ onMdText }}"></textarea>
+<sc-if value="{{ hasMdStatus }}" hint-placeholder-val="{{ false }}"><p class="ok" role="status">{{ mdStatus }}</p></sc-if>
+</section>
+</sc-if>
+<sc-if value="{{ isFaqView }}" hint-placeholder-val="{{ true }}">
 <main class="main">
 <p class="summary" aria-live="polite">{{ summary }}</p>
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -219,34 +332,41 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 </sc-for>
 </ol>
 </main>
+</sc-if>
 </div>
 <sc-if value="{{ hasEditor }}" hint-placeholder-val="{{ false }}">
 <div class="overlay" onKeyDown="{{ onEditorKey }}">
-<div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="ed-h">
+<div class="dialog mid" role="dialog" aria-modal="true" aria-labelledby="ed-h">
 <div class="dlg-head"><h2 class="dlg-title" id="ed-h">{{ editor.heading }}</h2><button type="button" class="icon-btn" aria-label="Close editor" onClick="{{ closeEditor }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-<div class="ed-grid">
 <div class="ed-form">
 <label class="fld" for="ed-q">Question</label>
 <input id="ed-q" class="inp" type="text" value="{{ editor.question }}" onChange="{{ onEdQuestion }}" placeholder="How do I…?">
 <label class="fld" for="ed-t">Tags <span class="hint">comma-separated</span></label><input id="ed-t" class="inp" type="text" value="{{ editor.tags }}" onChange="{{ onEdTags }}" placeholder="search, export">
 <sc-if value="{{ editor.hasTags }}" hint-placeholder-val="{{ false }}"><div class="pills ed-pills"><sc-for list="{{ editor.tagPills }}" as="tp" hint-placeholder-count="2"><button type="button" class="pill" aria-label="{{ tp.removeLabel }}" onClick="{{ tp.remove }}">#{{ tp.label }} <span aria-hidden="true">×</span></button></sc-for></div></sc-if>
-<label class="fld" for="ed-a">Answer <span class="hint">markdown</span></label>
-<textarea id="ed-a" class="inp" rows="14" value="{{ editor.answer }}" onChange="{{ onEdAnswer }}"></textarea>
+<div class="md-field">
+<div class="md-field-head"><label class="fld" for="ed-a">Answer <span class="hint">markdown</span></label>
+<div class="md-tabs" role="group" aria-label="Answer view"><button type="button" class="md-tab" aria-pressed="{{ answerEd.isWrite }}" onClick="{{ answerEd.showWrite }}">Write</button><button type="button" class="md-tab" aria-pressed="{{ answerEd.isPreview }}" onClick="{{ answerEd.showPreview }}">Preview</button></div></div>
+<sc-if value="{{ answerEd.isWrite }}" hint-placeholder-val="{{ true }}">
+<div class="md-editor">
+<div class="md-fmtbar" role="toolbar" aria-label="Formatting"><sc-for list="{{ answerEd.formatButtons }}" as="fb" hint-placeholder-count="8"><button type="button" class="{{ fb.cls }}" tabindex="-1" aria-label="{{ fb.label }}" title="{{ fb.title }}" onMouseDown="{{ fb.keepFocus }}" onClick="{{ fb.apply }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ fb.d }}"></path></svg></button></sc-for></div>
+<textarea id="ed-a" data-md="answer" rows="12" spellcheck="true" value="{{ answerEd.text }}" onChange="{{ answerEd.onText }}" onKeyDown="{{ answerEd.onKey }}" placeholder="The answer, in markdown."></textarea>
 </div>
-<div class="ed-preview">
-<p class="side-h">Preview</p>
-<sc-if value="{{ editor.hasPreviewHint }}" hint-placeholder-val="{{ false }}"><p class="preview-empty">Start writing the answer to see it rendered here.</p></sc-if>
-<sc-if value="{{ editor.hasPreviewError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ editor.previewError }}</p></sc-if>
-<sc-if value="{{ editor.hasPreview }}" hint-placeholder-val="{{ false }}">
+<p class="md-hint">**bold** *italic* `code` [link](https://…) ### heading - list 1. list &gt; quote</p>
+</sc-if>
+<sc-if value="{{ answerEd.isPreview }}" hint-placeholder-val="{{ false }}">
+<div class="md-preview" title="Click to edit" onClick="{{ answerEd.editFromPreview }}">
+<sc-if value="{{ answerEd.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ answerEd.error }}</p></sc-if>
+<sc-if value="{{ answerEd.isEmpty }}" hint-placeholder-val="{{ false }}"><p class="preview-empty">Nothing to preview yet. Click to write.</p></sc-if>
 <div class="answer">
-<sc-for list="{{ editor.blocks }}" as="b" hint-placeholder-count="2">
-<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
-<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
-<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
-<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
-<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
+<sc-for list="{{ answerEd.blocks }}" as="b" hint-placeholder-count="2">
+<sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p class="md-p"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h4 class="md-h"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></h4></sc-if>
+<sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}"><ul class="md-ul"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{ b.isOl }}" hint-placeholder-val="{{ false }}"><ol class="md-ol"><sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3"><li><sc-for list="{{ it.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></li></sc-for></ol></sc-if>
+<sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote class="md-quote"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="1"><sc-if value="{{ s.isText }}" hint-placeholder-val="{{ true }}"><span>{{ s.text }}</span></sc-if><sc-if value="{{ s.isMark }}" hint-placeholder-val="{{ false }}"><mark class="mk">{{ s.text }}</mark></sc-if><sc-if value="{{ s.isStrong }}" hint-placeholder-val="{{ false }}"><strong>{{ s.text }}</strong></sc-if><sc-if value="{{ s.isEm }}" hint-placeholder-val="{{ false }}"><em>{{ s.text }}</em></sc-if><sc-if value="{{ s.isCode }}" hint-placeholder-val="{{ false }}"><code class="md-code">{{ s.text }}</code></sc-if><sc-if value="{{ s.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer">{{ s.text }}</a></sc-if></sc-for></blockquote></sc-if>
 <sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre class="md-pre"><code>{{ b.text }}</code></pre></sc-if>
 </sc-for>
+</div>
 </div>
 </sc-if>
 </div>
@@ -259,26 +379,127 @@ textarea.inp{resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13
 </div>
 </div>
 </sc-if>
-<sc-if value="{{ hasMd }}" hint-placeholder-val="{{ false }}">
-<div class="overlay" onKeyDown="{{ onMdKey }}">
-<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="md-h">
-<div class="dlg-head"><h2 class="dlg-title" id="md-h">{{ md.heading }}</h2><button type="button" class="icon-btn" aria-label="Close" onClick="{{ closeMd }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-<p class="dlg-note">{{ md.note }}</p>
-<label class="sr" for="md-text">FAQ markdown</label>
-<textarea id="md-text" class="inp" rows="18" value="{{ md.text }}" onChange="{{ onMdText }}" placeholder="# Help &amp; FAQ"></textarea>
-<sc-if value="{{ md.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ md.error }}</p></sc-if>
-<sc-if value="{{ md.hasStatus }}" hint-placeholder-val="{{ false }}"><p class="ok" role="status">{{ md.status }}</p></sc-if>
-<div class="dlg-foot">
-<button type="button" class="btn ghost" onClick="{{ closeMd }}">Close</button>
-<sc-if value="{{ md.isExport }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ copyMd }}">Copy markdown</button></sc-if>
-<sc-if value="{{ md.isImport }}" hint-placeholder-val="{{ false }}"><button type="button" class="btn primary" onClick="{{ applyImport }}">Replace FAQ</button></sc-if>
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div class="overlay" onKeyDown="{{ onOpenKey }}" onClick="{{ onOpenBackdrop }}">
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="open-h">
+<div class="dlg-head"><h2 class="dlg-title" id="open-h">Open an FAQ</h2><button type="button" class="icon-btn" aria-label="Close" onClick="{{ closeOpen }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="drop-zone {{ open.dropCls }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg>
+<span>Drop a .md file here, or</span>
+<button type="button" class="btn ghost" onClick="{{ chooseFile }}">Choose file…</button>
 </div>
+<form class="open-url" onSubmit="{{ submitOpenUrl }}">
+<label for="open-url" class="fld">Or open from a URL</label>
+<div class="open-row">
+<input id="open-url" class="inp" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/faq.md or a path" value="{{ open.url }}" onChange="{{ onOpenUrl }}">
+<button type="submit" class="btn primary" disabled="{{ open.cantSubmit }}">{{ open.submitLabel }}</button>
+</div>
+<p class="dlg-note open-hint">GitHub file links work. A URL is shown in the address bar as ?src=, so the page can be shared, and isn't kept in this browser. A file replaces the FAQ kept here.</p>
+</form>
+<sc-if value="{{ open.hasError }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{ open.error }}</p></sc-if>
 </div>
 </div>
 </sc-if>
 </div>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{ toast }}</div></sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"defaultTheme":{"editor":"enum","options":["classic","lean","aurora"],"default":"classic","section":"View"},"motion":{"editor":"boolean","default":true,"section":"Aurora"},"seed":{"editor":"int","min":0,"max":99,"step":1,"default":7,"section":"Aurora"},"$preview":{"width":1280,"height":1300}}'>
+/* Ported from agile (Main.dc.html): the markdown editor's toolbar, shortcuts and list continuation. */
+const bug = (msg) => { throw new Error('bug: ' + msg); };
+/* Editor formatting: pure (text, selection) -> (text, selection) transforms behind the toolbar and shortcuts. */
+
+const INLINE_MARKS = { bold: '**', italic: '*', code: '`' };
+const LINE_FORMATS = {
+  heading: { re: /^#{1,6}\s+/, make: () => '### ' },
+  bullet: { re: /^(\s*)[-*+]\s+(?!\[[ xX]\]\s)/, make: (indent) => `${indent}- ` },
+  number: { re: /^(\s*)\d+[.)]\s+/, make: (indent, n) => `${indent}${n}. ` },
+  quote: { re: /^>\s?/, make: () => '> ' },
+};
+const ANY_LINE_PREFIX = /^(\s*)(?:#{1,6}\s+|>\s?|[-*+]\s+\[[ xX]\]\s+|[-*+]\s+|\d+[.)]\s+)/;
+
+function applyFormat(text, start, end, kind) {
+  if (start > end) bug('selection start after end');
+  if (kind in INLINE_MARKS) {
+    const mark = INLINE_MARKS[kind];
+    let s = start;
+    let e = end;
+    while (s < e && /\s/.test(text[s])) s++;
+    while (e > s && /\s/.test(text[e - 1])) e--;
+    const n = mark.length;
+    const sel = text.slice(s, e);
+    const wrappedOutside = text.slice(s - n, s) === mark && text.slice(e, e + n) === mark
+      && !(kind === 'italic' && text[s - n - 1] === '*' && text[e + n] === '*' && text.slice(s - 3, s) !== '***');
+    if (wrappedOutside) return { text: text.slice(0, s - n) + sel + text.slice(e + n), start: s - n, end: e - n };
+    if (sel.length >= 2 * n && sel.startsWith(mark) && sel.endsWith(mark)) {
+      const inner = sel.slice(n, sel.length - n);
+      return { text: text.slice(0, s) + inner + text.slice(e), start: s, end: s + inner.length };
+    }
+    return { text: `${text.slice(0, s)}${mark}${sel}${mark}${text.slice(e)}`, start: s + n, end: e + n };
+  }
+  if (kind === 'link') {
+    const sel = text.slice(start, end);
+    if (sel === '') {
+      const ins = '[link text](https://)';
+      return { text: text.slice(0, start) + ins + text.slice(end), start: start + 1, end: start + 10 };
+    }
+    const ins = `[${sel}](https://)`;
+    const urlStart = start + sel.length + 3;
+    return { text: text.slice(0, start) + ins + text.slice(end), start: urlStart, end: urlStart + 8 };
+  }
+  const fmt = LINE_FORMATS[kind];
+  if (fmt === undefined) bug(`unknown format "${kind}"`);
+  const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+  const endAt = end > start && text[end - 1] === '\n' ? end - 1 : end;
+  const nl = text.indexOf('\n', endAt);
+  const lineEnd = nl === -1 ? text.length : nl;
+  const lines = text.slice(lineStart, lineEnd).split('\n');
+  const content = lines.filter((l) => l.trim() !== '');
+  const allHave = content.length > 0 && content.every((l) => fmt.re.test(l));
+  let n = 0;
+  const next = lines.map((l) => {
+    if (allHave) return l.replace(fmt.re, (all, indent) => (kind === 'heading' || kind === 'quote' ? '' : indent ?? ''));
+    if (l.trim() === '' && lines.length > 1) return l;
+    const pm = ANY_LINE_PREFIX.exec(l);
+    const indent = pm === null ? (/^\s*/.exec(l)[0]) : pm[1];
+    const body = pm === null ? l.trimStart() : l.slice(pm[0].length);
+    n++;
+    return fmt.make(kind === 'heading' || kind === 'quote' ? '' : indent, n) + body;
+  });
+  const block = next.join('\n');
+  const single = lines.length === 1 && start === end;
+  const caret = lineStart + block.length;
+  return { text: text.slice(0, lineStart) + block + text.slice(lineEnd), start: single ? caret : lineStart, end: caret };
+}
+
+/** Enter inside a list or quote line: continue it, or end it when the item is empty. null = not a list line. */
+function continueList(text, start, end) {
+  if (start !== end) return null;
+  const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+  const nl = text.indexOf('\n', start);
+  const line = text.slice(lineStart, nl === -1 ? text.length : nl);
+  const m = /^(\s*)(?:([-*+])|(\d+)([.)]))\s+(\[[ xX]\]\s+)?/.exec(line) ?? /^(>\s?)/.exec(line);
+  if (m === null) return null;
+  if (start < lineStart + m[0].length) return null;
+  if (line.slice(m[0].length).trim() === '') {
+    const t = text.slice(0, lineStart) + text.slice(lineStart + m[0].length);
+    return { text: t, start: lineStart, end: lineStart };
+  }
+  const prefix = m[0].startsWith('>') ? '> ' : `${m[1]}${m[2] !== undefined ? m[2] : `${Number(m[3]) + 1}${m[4]}`} ${m[5] !== undefined ? '[ ] ' : ''}`;
+  const ins = `\n${prefix}`;
+  return { text: text.slice(0, start) + ins + text.slice(end), start: start + ins.length, end: start + ins.length };
+}
+
+const FORMAT_BUTTONS = [
+  { kind: 'bold', label: 'Bold', keys: 'Ctrl/⌘ B', d: 'M7 5h6a3.5 3.5 0 0 1 0 7H7z M7 12h7a3.5 3.5 0 0 1 0 7H7z' },
+  { kind: 'italic', label: 'Italic', keys: 'Ctrl/⌘ I', d: 'M19 4h-9 M14 20H5 M15 4 9 20' },
+  { kind: 'code', label: 'Inline code', keys: 'Ctrl/⌘ E', d: 'm16 18 6-6-6-6 M8 6l-6 6 6 6' },
+  { kind: 'link', label: 'Link', keys: 'Ctrl/⌘ K', d: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', sep: true },
+  { kind: 'heading', label: 'Heading', keys: '', d: 'M6 4v16 M18 4v16 M6 12h12' },
+  { kind: 'bullet', label: 'Bulleted list', keys: '', d: 'M9 6h12 M9 12h12 M9 18h12 M4 6h.01 M4 12h.01 M4 18h.01' },
+  { kind: 'number', label: 'Numbered list', keys: '', d: 'M10 6h11 M10 12h11 M10 18h11 M4 4h1v5 M4 9h2 M6 19H4c0-1.5 2-2 2-3.3 0-.8-.6-1.2-1.2-1.2-.6 0-1 .3-1.2.8' },
+  { kind: 'quote', label: 'Quote', keys: '', d: 'M4 5v14 M9 7h11 M9 12h11 M9 17h7' },
+];
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -295,16 +516,19 @@ class Component extends DCLogic {
       ...Component.initialState(),
       theme: p.theme ?? (Component.THEMES().some((t) => t.id === savedTheme) ? savedTheme : null),
       query: p.query,
+      view: p.view,
       tags: p.tags,
-      filtersOpen: p.tags.length > 0,
+      filtersOpen: p.filters,
       autosave: Component.load(K.autosave) === '1',
+      menuOpen: false,
+      openDlg: null, // the Open dialog: { url, busy, error, dragging }
       note: null, // the last file action's result; otherwise the status line describes where the FAQ lives
     };
     const kept = this.src === null ? Component.load(K.md) : null;
     if (kept !== null) {
       try {
         const f = Component.parseFaq(kept);
-        this.state = { ...this.state, title: f.title, entries: f.entries, nextId: f.entries.length + 1 };
+        this.state = { ...this.state, title: f.title, intro: f.intro, entries: f.entries, nextId: f.entries.length + 1 };
       } catch (err) {
         this.state.note = "The copy kept in this browser doesn't read (" + err.message + '); showing the starter FAQ.';
       }
@@ -326,11 +550,16 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this.kept = { title: this.state.title, entries: this.state.entries };
+    this.kept = { title: this.state.title, intro: this.state.intro, entries: this.state.entries };
     this.onKey = (ev) => {
       if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && ev.key.toLowerCase() === 's') { ev.preventDefault(); this.save(); }
+      if (ev.key === 'Escape' && this.state.menuOpen) this.setState({ menuOpen: false });
     };
     window.addEventListener('keydown', this.onKey);
+    this.onDocClick = (ev) => {
+      if (this.state.menuOpen && !(ev.target instanceof Element && ev.target.closest('.menu'))) this.setState({ menuOpen: false });
+    };
+    document.addEventListener('click', this.onDocClick);
     if (this.src !== null) {
       const src = this.src;
       this.openUrl(src).catch((err) => { this.src = null; this.setState({ note: "Can't load " + src + ': ' + err.message }); });
@@ -340,15 +569,20 @@ class Component extends DCLogic {
   /** Keeps each change (in this browser, and with Auto-save in the file Save uses) and the address bar in step. */
   componentDidUpdate() {
     const s = this.state;
-    if (s.title !== this.kept.title || s.entries !== this.kept.entries) {
-      this.kept = { title: s.title, entries: s.entries };
-      const text = Component.serializeFaq(s.title, s.entries);
+    if (s.title !== this.kept.title || s.intro !== this.kept.intro || s.entries !== this.kept.entries) {
+      this.kept = { title: s.title, intro: s.intro, entries: s.entries };
+      const text = Component.serializeFaq(s);
       const blocked = this.src === null && !Component.keep(Component.KEYS().md, text);
       this.setState({ note: blocked ? 'Not kept: this browser blocked storage. Save or Download to keep changes.' : null });
       if (s.autosave && this.hasTarget()) {
         window.clearTimeout(this.autosaveTimer);
         this.autosaveTimer = window.setTimeout(() => this.save(), 500);
       }
+    }
+    if (s.note !== this.toastFor) {
+      this.toastFor = s.note;
+      window.clearTimeout(this.toastTimer);
+      if (s.note !== null && !/…$/.test(s.note)) this.toastTimer = window.setTimeout(() => this.setState({ note: null }), 4500);
     }
     const next = Component.toQuery(this.src, s, location.search);
     if (next !== location.search) history.replaceState(null, '', location.pathname + next + location.hash);
@@ -357,7 +591,9 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this.stopGl();
     window.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('click', this.onDocClick);
     window.clearTimeout(this.autosaveTimer);
+    window.clearTimeout(this.toastTimer);
   }
 
   // ───────────────────────── pure data helpers ─────────────────────────
@@ -444,7 +680,7 @@ class Component extends DCLogic {
         '2. Keep it with your docs, or commit it to a repo',
         '3. Later, **Open** it again, or link to it with `?src=`',
         '',
-        '> Open and Import replace every entry, so save first if you want a backup.',
+        '> Opening a file replaces every entry, so save first if you want a backup.',
       ]),
       E('e10', 'What does the exported file look like?', ['export', 'markdown'], [
         'One plain markdown file. Each entry starts with a `##` question, then its tags, a blank line, and the answer:',
@@ -467,16 +703,24 @@ class Component extends DCLogic {
     const entries = Component.starterEntries();
     return {
       title: 'Help & FAQ',
+      intro: 'Answers to the questions people ask most. Search above, or filter by tag; anyone can add or improve an answer.',
       entries,
       nextId: entries.length + 1,
       query: '',
       tags: [],
-      filtersOpen: false,
       theme: null,        // null = use the defaultTheme prop
       open: {},           // id -> explicit open/closed choice
       editor: null,
-      md: null,
       pendingDelete: null,
+      titleDraft: null,   // the title while it is being edited
+      introDraft: null,   // the introduction while it is being edited
+      introTab: 'write',
+      introError: null,
+      filtersOpen: false,
+      view: 'faq',        // 'faq' | 'markdown'
+      mdDraft: null,      // the markdown view's text, while it is being typed in
+      mdError: null,
+      mdStatus: null,
       glError: null,
     };
   }
@@ -649,30 +893,38 @@ class Component extends DCLogic {
     if (e.question === '') throw new Error(where + ' needs a question.');
     if (/\n/.test(e.question)) throw new Error(where + ': the question must be a single line.');
     if (e.answer === '') throw new Error(where + ' needs an answer.');
-    let inFence = false;
-    e.answer.split('\n').forEach((line, n) => {
-      if (/^```/.test(line)) inFence = !inFence;
-      else if (!inFence && /^##(?!#)\s/.test(line)) {
-        throw new Error(where + ', answer line ' + (n + 1) + ': "##" starts a new question in the exported file. Use "###" for headings inside an answer.');
-      }
-    });
-    Component.blocksView(Component.parseBlocks(e.answer), []);
+    Component.validateText(e.answer, where + ', answer');
   }
 
-  static serializeFaq(title, entries) {
+  /** Markdown that sits inside the file (an answer, the intro): no "##" outside code, and it must render. */
+  static validateText(text, where) {
+    let inFence = false;
+    text.split('\n').forEach((line, n) => {
+      if (/^```/.test(line)) inFence = !inFence;
+      else if (!inFence && /^##(?!#)\s/.test(line)) {
+        throw new Error(where + ' line ' + (n + 1) + ': "##" starts a new question in the file. Use "###" for headings inside it.');
+      }
+    });
+    if (inFence) throw new Error(where + ' has a ``` code block that is never closed.');
+    Component.blocksView(Component.parseBlocks(text), []);
+  }
+
+  /** The file for { title, intro, entries } (the component's state has that shape). */
+  static serializeFaq({ title, intro = '', entries }) {
     const body = entries.map((e) => [
       '## ' + e.question,
-      'tags: ' + e.tags.join(', '),
+      ...(e.tags.length === 0 ? [] : ['tags: ' + e.tags.join(', ')]),
       '',
       e.answer.trim(),
       '',
     ].join('\n'));
-    return ['# ' + title, '', body.join('\n')].join('\n');
+    return ['# ' + title, '', ...(intro === '' ? [] : [intro, '']), body.join('\n')].join('\n');
   }
 
   static parseFaq(md) {
     const lines = md.replace(/\r\n?/g, '\n').split('\n');
     let title = null;
+    const introLines = []; // between the title and the first question
     const raw = [];
     let cur = null;
     let inFence = false;
@@ -684,10 +936,11 @@ class Component extends DCLogic {
         return;
       }
       if (cur === null) {
-        if (/^\s*$/.test(line)) return;
         const h = line.match(/^#\s+(.+)$/);
-        if (h && title === null) { title = h[1].trim(); return; }
-        throw new Error('Line ' + ln + ': expected "# Title" or "## Question", found "' + line.slice(0, 48) + '".');
+        if (h && title === null && introLines.every((l) => /^\s*$/.test(l))) { title = h[1].trim(); return; }
+        if (/^```/.test(line)) inFence = !inFence;
+        introLines.push(line);
+        return;
       }
       if (cur.meta) {
         const m = line.match(/^(category|tags)\s*:\s*(.*)$/i);
@@ -703,13 +956,14 @@ class Component extends DCLogic {
       cur.body.push(line);
     });
     if (inFence) throw new Error('An answer has a ``` code block that is never closed.');
-    if (raw.length === 0) throw new Error('No entries found. Each entry starts with a "## Question" line.');
     const entries = raw.map((r, i) => {
       const e = { id: 'e' + (i + 1), question: r.question, tags: r.tags, answer: r.body.join('\n').trim() };
       Component.validateEntry(e, 'Entry "' + r.question + '" (line ' + r.line + ')');
       return e;
     });
-    return { title: title === null ? 'Help & FAQ' : title, entries };
+    const intro = introLines.join('\n').trim();
+    Component.validateText(intro, 'The introduction');
+    return { title: title === null ? 'Help & FAQ' : title, intro, entries };
   }
 
   // ───────────────────────── WebGL edge ─────────────────────────
@@ -837,18 +1091,19 @@ class Component extends DCLogic {
   // ───────────────────────── state transitions ─────────────────────────
 
   editorFor(mode, src) {
-    return { mode, id: src.id, question: src.question, tags: src.tags, answer: src.answer, error: null };
+    // A new entry starts in Write; an existing one shows its answer rendered, and a click on it edits (as agile does).
+    return { mode, id: src.id, question: src.question, tags: src.tags, answer: src.answer, error: null, tab: mode === 'new' ? 'write' : 'preview' };
   }
 
   openEditorNew(question) {
     this.setState((st) => ({
       editor: this.editorFor('new', { id: null, question, tags: st.tags.join(', '), answer: '' }),
-      md: null,
+      mdDraft: null, mdError: null, // the markdown view, if open, shows the FAQ again once this entry is saved
     }));
   }
 
   openEditorEdit(e) {
-    this.setState({ editor: this.editorFor('edit', { id: e.id, question: e.question, tags: e.tags.join(', '), answer: e.answer }), md: null, pendingDelete: null });
+    this.setState({ editor: this.editorFor('edit', { id: e.id, question: e.question, tags: e.tags.join(', '), answer: e.answer }), pendingDelete: null });
   }
 
   patchEditor(patch) {
@@ -896,27 +1151,129 @@ class Component extends DCLogic {
     this.setState((st) => ({ tags: st.tags.includes(t) ? st.tags.filter((x) => x !== t) : [...st.tags, t], filtersOpen: reveal ? true : st.filtersOpen }));
   }
 
+  markdown() { return this.state.mdDraft ?? Component.serializeFaq(this.state); }
+
   copyMarkdown() {
-    const md = this.state.md;
-    if (md === null || md.mode !== 'export') throw new Error('bug: copy with no export open');
-    const fail = (why) => this.setState((st) => ({ md: { ...st.md, status: null, error: 'Copy was blocked here (' + why + '). Select the text above and copy it yourself.' } }));
+    const fail = (why) => this.setState({ mdStatus: null, mdError: 'Copy was blocked here (' + why + '). Select the text above and copy it yourself.' });
     if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') { fail('no clipboard access in this frame'); return; }
-    navigator.clipboard.writeText(md.text).then(
-      () => this.setState((st) => ({ md: { ...st.md, error: null, status: 'Copied to your clipboard.' } })),
+    navigator.clipboard.writeText(this.markdown()).then(
+      () => this.setState({ mdStatus: 'Copied to your clipboard.' }),
       (err) => fail(err && err.message ? err.message : String(err))
     );
   }
 
-  applyImport() {
-    const md = this.state.md;
-    if (md === null || md.mode !== 'import') throw new Error('bug: import with no import open');
-    let parsed;
-    try { parsed = Component.parseFaq(md.text); }
-    catch (err) { this.setState({ md: { ...md, status: null, error: err.message } }); return; }
-    this.setState({
-      title: parsed.title, entries: parsed.entries, nextId: parsed.entries.length + 1,
-      query: '', tags: [], open: {}, md: null, pendingDelete: null,
+  /** The markdown view: text that reads replaces the FAQ; text that doesn't is kept as typed, with its error. */
+  editMarkdown(text) {
+    let f;
+    try { f = Component.parseFaq(text); }
+    catch (err) { this.setState({ mdDraft: text, mdError: err.message, mdStatus: null }); return; }
+    this.setState((st) => ({
+      title: f.title, intro: f.intro, entries: f.entries, nextId: f.entries.length + 1, tags: Component.normalizeFilters(f.entries, st.tags),
+      mdDraft: text, mdError: null, mdStatus: null,
+    }));
+  }
+
+  setView(view) { this.setState({ view, mdDraft: null, mdError: null, mdStatus: null, editor: null }); }
+
+  /** The two markdown editors: how to read and write each one's text and tab. */
+  mdFields() {
+    return {
+      answer: {
+        text: () => this.state.editor.answer,
+        setText: (text, then) => this.setState((st) => ({ editor: { ...st.editor, answer: text, error: null } }), then),
+        setTab: (tab, then) => this.setState((st) => ({ editor: { ...st.editor, tab } }), then),
+      },
+      intro: {
+        text: () => this.state.introDraft,
+        setText: (text, then) => this.setState({ introDraft: text, introError: null }, then),
+        setTab: (tab, then) => this.setState({ introTab: tab }, then),
+      },
+    };
+  }
+
+  /** Puts the text in, then the caret / selection back where the change left it. */
+  mdApply(key, res) {
+    this.mdFields()[key].setText(res.text, () => {
+      const el = document.querySelector('[data-md="' + key + '"]');
+      if (el === null) return; // closed before the update landed
+      el.focus();
+      el.setSelectionRange(res.start, res.end);
     });
+  }
+
+  mdFormat(key, kind) {
+    const el = document.querySelector('[data-md="' + key + '"]');
+    if (el === null) throw new Error('bug: format button pressed with no "' + key + '" editor on screen');
+    this.mdApply(key, applyFormat(el.value, el.selectionStart, el.selectionEnd, kind));
+  }
+
+  /** Ctrl/⌘ B I E K format; Enter in a list or quote continues it (or ends it on an empty item). */
+  mdKey(key, ev) {
+    const el = ev.target;
+    const k = ev.key.toLowerCase();
+    if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && !ev.shiftKey) {
+      const kind = ({ b: 'bold', i: 'italic', e: 'code', k: 'link' })[k];
+      if (kind === undefined) return;
+      ev.preventDefault();
+      this.mdApply(key, applyFormat(el.value, el.selectionStart, el.selectionEnd, kind));
+      return;
+    }
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.altKey && !ev.metaKey && !ev.ctrlKey) {
+      const res = continueList(el.value, el.selectionStart, el.selectionEnd);
+      if (res === null) return;
+      ev.preventDefault();
+      this.mdApply(key, res);
+    }
+  }
+
+  /** The view for one markdown editor (see the md-field markup). */
+  mdEditorView(key, text, tab) {
+    const f = this.mdFields()[key];
+    let blocks = [];
+    let error = '';
+    if (tab === 'preview' && text.trim() !== '') {
+      try { blocks = Component.blocksView(Component.parseBlocks(text), []); }
+      catch (err) { error = err.message; }
+    }
+    const write = () => f.setTab('write', () => document.querySelector('[data-md="' + key + '"]')?.focus());
+    return {
+      text, isWrite: tab === 'write', isPreview: tab === 'preview',
+      showWrite: write,
+      showPreview: () => f.setTab('preview'),
+      editFromPreview: (ev) => { if (ev.target.closest('a') === null) write(); }, // links still open
+      blocks, isEmpty: text.trim() === '', hasError: error !== '', error,
+      formatButtons: FORMAT_BUTTONS.map((fb) => ({
+        label: fb.label, d: fb.d,
+        title: fb.keys === '' ? fb.label : fb.label + ' (' + fb.keys + ')',
+        cls: fb.sep === true ? 'md-fmt md-fmt-sep' : 'md-fmt',
+        keepFocus: (ev) => ev.preventDefault(), // the textarea keeps its selection
+        apply: () => this.mdFormat(key, fb.kind),
+      })),
+      onText: (ev) => f.setText(ev.target.value),
+      onKey: (ev) => this.mdKey(key, ev),
+    };
+  }
+
+  saveIntro() {
+    const text = this.state.introDraft.trim();
+    try { Component.validateText(text, 'The introduction'); }
+    catch (err) { this.setState({ introError: err.message }); return; }
+    this.setState({ intro: text, introDraft: null, introError: null, mdDraft: null });
+  }
+
+  /** The address bar already carries the view (?theme, ?q, ?tags, ?filters, ?view, ?src); this copies it. */
+  copyLink() {
+    const link = location.href;
+    const done = (how) => this.setState({ note: 'Link ' + how + (this.src === null ? '. It shows the starter FAQ elsewhere: Save the .md somewhere public and open it with ?src= to share the content too.' : '') });
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') { window.prompt('Copy this link:', link); done('shown'); return; }
+    navigator.clipboard.writeText(link).then(() => done('copied'), () => { window.prompt('Copy this link:', link); done('shown'); });
+  }
+
+  commitTitle() {
+    const d = this.state.titleDraft;
+    if (d === null) return; // already committed (Enter, then the input's blur as it goes)
+    const t = d.trim().replace(/\s+/g, ' ');
+    this.setState((st) => ({ titleDraft: null, title: t === '' ? st.title : t, mdDraft: null }));
   }
 
   // ───────────────────────── files: ?src, browser copy, open / save / download ─────────────────────────
@@ -928,24 +1285,28 @@ class Component extends DCLogic {
   /**
    * ?src=<url>   the markdown to show (absolute, or relative to the page; GitHub file links work). Not kept in this browser.
    * ?theme=<id>  classic | lean | aurora. Unknown values are ignored.
+   * ?view=markdown  the whole file as markdown, editable.
    * ?q=<search>  the search box.
    * ?tags=a,b    only entries with all these tags (opens the tag filter).
+   * ?filters=open  the tag filter, open with nothing picked.
    */
   static fromQuery(search) {
     const q = new URLSearchParams(search);
     const theme = q.get('theme');
     const tags = Component.splitTags(q.get('tags') ?? '');
-    return { src: q.get('src'), theme: Component.THEMES().some((t) => t.id === theme) ? theme : null, query: q.get('q') ?? '', tags };
+    return { filters: q.get('filters') === 'open' || tags.length > 0, view: q.get('view') === 'markdown' ? 'markdown' : 'faq', src: q.get('src'), theme: Component.THEMES().some((t) => t.id === theme) ? theme : null, query: q.get('q') ?? '', tags };
   }
 
   /** The query string for a state, keeping unrelated params. */
   static toQuery(src, s, search) {
     const q = new URLSearchParams(search);
-    for (const k of ['src', 'theme', 'q', 'tags']) q.delete(k);
+    for (const k of ['src', 'view', 'theme', 'q', 'tags', 'filters']) q.delete(k);
     if (src !== null) q.set('src', src);
+    if (s.view === 'markdown') q.set('view', 'markdown');
     if (s.theme !== null) q.set('theme', s.theme);
     if (s.query !== '') q.set('q', s.query);
     if (s.tags.length > 0) q.set('tags', s.tags.join(','));
+    else if (s.filtersOpen) q.set('filters', 'open');
     const out = q.toString().replace(/%2F/gi, '/').replace(/%3A/gi, ':').replace(/%2C/gi, ',');
     return out === '' ? '' : '?' + out;
   }
@@ -963,13 +1324,13 @@ class Component extends DCLogic {
   adopt(text, src, writable) {
     const f = Component.parseFaq(text);
     // Recorded here rather than in componentDidUpdate, so the caller's note isn't cleared as an edit.
-    this.kept = { title: f.title, entries: f.entries };
+    this.kept = { title: f.title, intro: f.intro, entries: f.entries };
     if (src === null) Component.keep(Component.KEYS().md, text);
     this.src = src;
     this.writable = writable;
     this.fileHandle = null;
     // The search and tag filter carry over (so ?q= and ?tags= apply to a ?src file), minus tags it doesn't have.
-    this.setState((st) => ({ title: f.title, entries: f.entries, nextId: f.entries.length + 1, tags: Component.normalizeFilters(f.entries, st.tags), open: {}, editor: null, md: null, pendingDelete: null }));
+    this.setState((st) => ({ title: f.title, intro: f.intro, entries: f.entries, nextId: f.entries.length + 1, tags: Component.normalizeFilters(f.entries, st.tags), open: {}, editor: null, pendingDelete: null, mdDraft: null, mdError: null, mdStatus: null, titleDraft: null, introDraft: null, introError: null }));
   }
 
   /** Fetches and shows a FAQ. Other hosts must allow CORS (GitHub Pages and raw.githubusercontent.com do). */
@@ -985,11 +1346,14 @@ class Component extends DCLogic {
   }
 
   /** Opens a local .md. In Chrome/Edge it is opened for writing, so Save (and Auto-save) write back to it. */
-  async openFile() {
+  async openFile(dropped) {
+    const fail = (msg) => this.setState((st) => (st.openDlg !== null ? { openDlg: { ...st.openDlg, busy: false, error: msg } } : { note: msg }));
     try {
       let handle = null;
-      let file;
-      if (typeof window.showOpenFilePicker === 'function') {
+      let file = dropped;
+      if (file !== undefined) {
+        if (!/\.(md|markdown|txt)$/i.test(file.name)) { fail('"' + file.name + '" is not a markdown file (.md).'); return; }
+      } else if (typeof window.showOpenFilePicker === 'function') {
         [handle] = await window.showOpenFilePicker({ types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown'] } }] });
         file = await handle.getFile();
       } else {
@@ -1005,10 +1369,30 @@ class Component extends DCLogic {
       if (file === undefined) return;
       this.adopt(await file.text(), null, null);
       this.fileHandle = handle;
-      this.setState({ note: 'Opened ' + file.name + (handle !== null ? ': Save writes back to it' : '') });
+      this.setState({ openDlg: null, note: 'Opened ' + file.name + (handle !== null ? ': Save writes back to it' : '') });
     } catch (err) {
-      if (err.name !== 'AbortError') this.setState({ note: "Can't open that file: " + err.message });
+      if (err.name !== 'AbortError') fail("Can't open " + (dropped ? dropped.name : 'that file') + ': ' + err.message);
     }
+  }
+
+  submitOpenUrl() {
+    const d = this.state.openDlg;
+    const raw = d.url.trim();
+    if (raw === '' || d.busy) return;
+    this.setState({ openDlg: { ...d, busy: true, error: null } });
+    this.openUrl(raw).then(
+      () => this.setState({ openDlg: null }),
+      (err) => this.setState((st) => ({ note: null, openDlg: st.openDlg && { ...st.openDlg, busy: false, error: "Can't open " + raw + ': ' + err.message } }))
+    );
+  }
+
+  newFaq() {
+    const ok = window.confirm(this.src === null
+      ? 'Start a new FAQ? It replaces the one kept in this browser, so Save or Download this one first to keep it.'
+      : "Start a new FAQ? Changes to this one that you haven't saved or downloaded will be lost.");
+    if (!ok) return;
+    this.adopt('# Help & FAQ\n', null, null);
+    this.setState({ note: 'New FAQ: kept in this browser' });
   }
 
   /** Writes the ?src file back on the dev server; else the file opened or picked once (Chrome, Edge); else downloads. One at a time. */
@@ -1018,7 +1402,7 @@ class Component extends DCLogic {
   }
 
   async saveNow() {
-    const text = Component.serializeFaq(this.state.title, this.state.entries);
+    const text = Component.serializeFaq(this.state);
     try {
       if (this.writable !== null) {
         const res = await fetch(this.writable, { method: 'PUT', headers: { 'content-type': 'text/markdown; charset=utf-8' }, body: text });
@@ -1042,7 +1426,7 @@ class Component extends DCLogic {
   download() {
     const name = Component.fileName(this.state.title);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([Component.serializeFaq(this.state.title, this.state.entries)], { type: 'text/markdown;charset=utf-8' }));
+    a.href = URL.createObjectURL(new Blob([Component.serializeFaq(this.state)], { type: 'text/markdown;charset=utf-8' }));
     a.download = name;
     document.body.appendChild(a);
     a.click();
@@ -1053,7 +1437,6 @@ class Component extends DCLogic {
 
   /** Where the FAQ lives, unless a file action just reported something. */
   fileStatus() {
-    if (this.state.note !== null) return this.state.note;
     if (this.writable !== null) return 'Editing ' + this.src + ' on the dev server: Save writes it back';
     if (this.src !== null) return 'Opened from ' + this.src + ': not kept in this browser. Save or Download to keep changes.';
     if (this.fileHandle !== null) return 'Editing ' + this.fileHandle.name + ' (also kept in this browser)';
@@ -1098,48 +1481,19 @@ class Component extends DCLogic {
     });
 
     const ed = s.editor;
-    let editor = { heading: '', question: '', tags: '', hasTags: false, tagPills: [], answer: '', hasError: false, error: '', hasPreview: false, hasPreviewHint: false, hasPreviewError: false, previewError: '', blocks: [] };
+    let editor = { heading: '', question: '', tags: '', hasTags: false, tagPills: [], hasError: false, error: '' };
     if (ed !== null) {
-      let blocks = [];
-      let previewError = '';
-      if (ed.answer.trim() !== '') {
-        try { blocks = Component.blocksView(Component.parseBlocks(ed.answer), []); }
-        catch (err) { previewError = err.message; }
-      }
       editor = {
         heading: ed.mode === 'new' ? 'New entry' : 'Edit entry',
-        question: ed.question, tags: ed.tags, answer: ed.answer,
+        question: ed.question, tags: ed.tags,
         hasTags: Component.splitTags(ed.tags).length > 0,
         tagPills: Component.splitTags(ed.tags).map((t, i, all) => ({
           label: t, removeLabel: 'Remove tag ' + t,
           remove: () => this.patchEditor({ tags: all.filter((_, j) => j !== i).join(', ') }),
         })),
         hasError: ed.error !== null, error: ed.error === null ? '' : ed.error,
-        hasPreviewHint: ed.answer.trim() === '',
-        hasPreviewError: previewError !== '', previewError,
-        hasPreview: blocks.length > 0, blocks,
       };
     }
-
-    const m = s.md;
-    let md = { heading: '', note: '', text: '', isExport: false, isImport: false, hasError: false, error: '', hasStatus: false, status: '' };
-    if (m !== null) {
-      md = {
-        heading: m.mode === 'export' ? 'Export as markdown' : 'Import markdown',
-        note: m.mode === 'export'
-          ? 'The whole FAQ as one .md file. Copy it and keep it with your docs; Import restores it later.'
-          : 'Paste an exported FAQ. This replaces every current entry.',
-        text: m.text,
-        isExport: m.mode === 'export', isImport: m.mode === 'import',
-        hasError: m.error !== null, error: m.error === null ? '' : m.error,
-        hasStatus: m.status !== null, status: m.status === null ? '' : m.status,
-      };
-    }
-
-    const setMd = (patch) => this.setState((st) => {
-      if (st.md === null) throw new Error('bug: markdown panel change with no panel open');
-      return { md: { ...st.md, ...patch } };
-    });
 
     return {
       theme,
@@ -1159,18 +1513,65 @@ class Component extends DCLogic {
       })),
       fileStatus: this.fileStatus(),
       srcTitle: this.src === null ? '' : this.src,
-      saveHint: (this.writable !== null ? 'Writes ' + this.writable.split('/').pop() : this.fileHandle !== null ? 'Writes ' + this.fileHandle.name : 'Save to a file') + ' (Ctrl/⌘ S)',
-      openFile: () => this.openFile(),
-      save: () => this.save(),
-      download: () => this.download(),
+      hasToast: s.note !== null,
+      toast: s.note ?? '',
+      intro: {
+        has: s.intro !== '' && s.introDraft === null,
+        blocks: s.intro !== '' && s.introDraft === null ? Component.blocksView(Component.parseBlocks(s.intro), []) : [],
+        editing: s.introDraft !== null,
+        canAdd: s.intro === '' && s.introDraft === null,
+        draft: s.introDraft ?? '',
+        hasError: s.introError !== null, error: s.introError ?? '',
+      },
+      editIntro: () => this.setState((st) => ({ introDraft: st.intro, introError: null, introTab: 'write' })),
+      onIntroKey: (ev) => {
+        if (ev.key === 'Escape') this.setState({ introDraft: null, introError: null });
+        if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); this.saveIntro(); }
+      }, // on the intro section, so it also works from Preview
+      cancelIntro: () => this.setState({ introDraft: null, introError: null }),
+      saveIntro: () => this.saveIntro(),
+      menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState((st) => ({ menuOpen: !st.menuOpen })),
+      menu: Object.fromEntries(Object.entries({
+        newFaq: () => this.newFaq(),
+        open: () => this.setState({ openDlg: { url: this.src ?? '', busy: false, error: null, dragging: false }, editor: null }),
+        save: () => this.save(),
+        download: () => this.download(),
+        copyLink: () => this.copyLink(),
+        toggleView: () => this.setView(s.view === 'markdown' ? 'faq' : 'markdown'),
+      }).map(([k, run]) => [k, () => { this.setState({ menuOpen: false }); run(); }])),
+      saveKey: (navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl+') + 'S',
+      fileName: Component.fileName(s.title),
+      autosaveHint: this.writable !== null ? this.writable.split('/').pop() : this.fileHandle !== null ? this.fileHandle.name : 'after first Save',
+      hasOpen: s.openDlg !== null,
+      open: s.openDlg === null ? { url: '', dropCls: '', cantSubmit: true, submitLabel: 'Open', hasError: false, error: '' } : {
+        url: s.openDlg.url,
+        dropCls: s.openDlg.dragging ? 'on' : '',
+        cantSubmit: s.openDlg.url.trim() === '' || s.openDlg.busy,
+        submitLabel: s.openDlg.busy ? 'Opening…' : 'Open',
+        hasError: s.openDlg.error !== null, error: s.openDlg.error ?? '',
+      },
+      closeOpen: () => this.setState({ openDlg: null }),
+      onOpenKey: (ev) => { if (ev.key === 'Escape') this.setState({ openDlg: null }); },
+      onOpenBackdrop: (ev) => { if (ev.target === ev.currentTarget) this.setState({ openDlg: null }); },
+      onOpenUrl: (ev) => { const url = ev.target.value; this.setState((st) => ({ openDlg: { ...st.openDlg, url, error: null } })); },
+      submitOpenUrl: (ev) => { ev.preventDefault(); this.submitOpenUrl(); },
+      chooseFile: () => this.openFile(),
+      onDragOver: (ev) => { ev.preventDefault(); if (!s.openDlg.dragging) this.setState((st) => ({ openDlg: { ...st.openDlg, dragging: true } })); },
+      onDragLeave: () => this.setState((st) => ({ openDlg: { ...st.openDlg, dragging: false } })),
+      onDrop: (ev) => {
+        ev.preventDefault();
+        const f = ev.dataTransfer && ev.dataTransfer.files[0];
+        this.setState((st) => ({ openDlg: { ...st.openDlg, dragging: false } }));
+        if (f === undefined) this.setState((st) => ({ openDlg: { ...st.openDlg, error: 'Drop or choose a .md file.' } }));
+        else this.openFile(f);
+      },
       autosave: s.autosave,
       toggleAutosave: (ev) => {
         const on = ev.target.checked;
         Component.keep(Component.KEYS().autosave, on ? '1' : '0');
         this.setState({ autosave: on, note: on && !this.hasTarget() ? 'Auto-save starts once there is a file to write: Open one, or Save once' : null });
       },
-      openImport: () => this.setState({ md: { mode: 'import', text: '', error: null, status: null }, editor: null }),
-      openExport: () => this.setState((st) => ({ md: { mode: 'export', text: Component.serializeFaq(st.title, st.entries), error: null, status: null }, editor: null })),
       openNew: () => this.openEditorNew(''),
       tagChips: tagList.map((t) => ({
         label: t.name, count: t.count,
@@ -1195,17 +1596,31 @@ class Component extends DCLogic {
       editor,
       onEdQuestion: (ev) => this.patchEditor({ question: ev.target.value }),
       onEdTags: (ev) => this.patchEditor({ tags: ev.target.value }),
-      onEdAnswer: (ev) => this.patchEditor({ answer: ev.target.value }),
+      answerEd: ed === null ? null : this.mdEditorView('answer', ed.answer, ed.tab),
+      introEd: s.introDraft === null ? null : this.mdEditorView('intro', s.introDraft, s.introTab),
       closeEditor: () => this.setState({ editor: null }),
       saveEditor: () => this.saveEditor(),
       onEditorKey: (ev) => { if (ev.key === 'Escape') this.setState({ editor: null }); },
-      hasMd: m !== null,
-      md,
-      onMdText: (ev) => setMd({ text: ev.target.value, error: null, status: null }),
-      closeMd: () => this.setState({ md: null }),
-      onMdKey: (ev) => { if (ev.key === 'Escape') this.setState({ md: null }); },
+      viewToggleLabel: s.view === 'markdown' ? 'Show FAQ' : 'Show markdown',
+      isMarkdown: s.view === 'markdown',
+      isFaqView: s.view !== 'markdown',
+      showFaq: () => this.setView('faq'),
+      mdText: s.view === 'markdown' ? this.markdown() : '',
+      onMdText: (ev) => this.editMarkdown(ev.target.value),
+      hasMdError: s.mdError !== null, mdError: s.mdError ?? '',
+      hasMdStatus: s.mdStatus !== null, mdStatus: s.mdStatus ?? '',
       copyMd: () => this.copyMarkdown(),
-      applyImport: () => this.applyImport(),
+      editingTitle: s.titleDraft !== null,
+      notEditingTitle: s.titleDraft === null,
+      titleDraft: s.titleDraft ?? '',
+      editTitle: () => this.setState((st) => ({ titleDraft: st.title })),
+      onTitle: (ev) => this.setState({ titleDraft: ev.target.value }),
+      onTitleKey: (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); this.commitTitle(); }
+        if (ev.key === 'Escape') this.setState({ titleDraft: null });
+      },
+      commitTitle: () => this.commitTitle(),
+      selectAll: (ev) => ev.target.select(),
     };
   }
 }

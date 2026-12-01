@@ -1,5 +1,7 @@
 # Acme Help & FAQ
 
+Answers to the questions people ask most. Search above, or filter by tag; anyone can add or improve an answer.
+
 ## What is this FAQ?
 tags: overview
 
@@ -85,7 +87,7 @@ Edits are kept in this browser. To keep them as a file:
 2. Keep it with your docs, or commit it to a repo
 3. Later, **Open** it again, or link to it with `?src=`
 
-> Open and Import replace every entry, so save first if you want a backup.
+> Opening a file replaces every entry, so save first if you want a backup.
 
 ## What does the exported file look like?
 tags: export, markdown
